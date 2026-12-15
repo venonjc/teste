@@ -213,67 +213,86 @@
                 <!-- Right Interactive Audio Visualizer / Live Player Widget Preview -->
                 <div class="lg:col-span-5">
                     <div class="relative bg-dark-800/90 backdrop-blur-xl border border-dark-600 rounded-2xl p-6 shadow-2xl">
+                        <!-- Real HTML5 Audio Element -->
+                        <audio id="radio-stream-audio" crossorigin="anonymous" preload="none"></audio>
+
                         <!-- Top Live Badge -->
                         <div class="flex items-center justify-between mb-6">
                             <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5">
+                                <span id="live-status-badge" class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> NO AR AGORA
                                 </span>
                                 <span class="text-xs text-gray-400 font-mono">128 kbps • AAC+</span>
                             </div>
                             <div class="flex items-center gap-1.5 text-xs text-neon-500 bg-neon-500/10 px-2.5 py-1 rounded-full">
                                 <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
-                                <span id="live-listeners">348</span> ouvintes
+                                <span id="live-listeners">--</span> ouvintes
                             </div>
                         </div>
 
-                        <!-- Simulated Album Cover & Track Info -->
+                        <!-- Real Album Cover & Track Info -->
                         <div class="flex items-center gap-4 mb-6">
-                            <div class="relative w-20 h-20 rounded-xl bg-gradient-to-br from-dark-700 to-dark-900 border border-neon-500/40 flex items-center justify-center shrink-0 overflow-hidden">
-                                <i data-lucide="disc-3" id="hero-disc" class="w-10 h-10 text-neon-500 animate-spin" style="animation-duration: 6s;"></i>
+                            <div id="cover-wrapper" class="relative w-20 h-20 rounded-xl bg-gradient-to-br from-dark-700 to-dark-900 border border-neon-500/40 flex items-center justify-center shrink-0 overflow-hidden shadow-neon">
+                                <img id="track-cover-img" src="" alt="Capa da música" class="hidden w-full h-full object-cover transition-opacity duration-300" />
+                                <div id="track-cover-fallback" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-800 via-dark-900 to-emerald-950/60">
+                                    <i data-lucide="disc-3" id="hero-disc" class="w-10 h-10 text-neon-500"></i>
+                                </div>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <p class="text-xs uppercase tracking-wider text-neon-500 font-semibold mb-1">Programa Top Hits Brasil</p>
-                                <h3 class="text-white font-bold text-lg truncate">Synthwave Nights - Studio Mix</h3>
-                                <p class="text-gray-400 text-sm truncate">DJ Marcos Silva • Ao Vivo</p>
+                                <p id="radio-station-title" class="text-xs uppercase tracking-wider text-neon-500 font-semibold mb-1 truncate">Carregando Rádio...</p>
+                                <h3 id="track-title" class="text-white font-bold text-lg truncate" title="Sincronizando faixa...">Sincronizando faixa...</h3>
+                                <p id="track-artist" class="text-gray-400 text-sm truncate">Transmissão Digital Ao Vivo</p>
                             </div>
                         </div>
 
                         <!-- Animated CSS Equalizer Bars -->
                         <div class="bg-dark-900 rounded-xl p-4 border border-dark-700 mb-6">
                             <div class="flex items-end justify-between h-14 gap-1.5 px-2" id="hero-equalizer">
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
-                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar paused-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
                             </div>
                         </div>
 
-                        <!-- Simulated Player Controls -->
-                        <div class="flex items-center justify-between gap-4">
-                            <button onclick="toggleHeroAudio(this)" class="w-12 h-12 rounded-full bg-neon-500 hover:bg-neon-400 text-dark-950 flex items-center justify-center shadow-neon transition-transform active:scale-95">
-                                <i data-lucide="pause" id="hero-play-icon" class="w-5 h-5 fill-current"></i>
+                        <!-- Real Player Controls + Volume -->
+                        <div class="flex items-center justify-between gap-3">
+                            <button id="hero-play-btn" onclick="toggleHeroAudio()" aria-label="Tocar ou Pausar Rádio" class="w-12 h-12 rounded-full bg-neon-500 hover:bg-neon-400 text-dark-950 flex items-center justify-center shadow-neon transition-transform active:scale-95 shrink-0">
+                                <i data-lucide="play" id="hero-play-icon" class="w-5 h-5 fill-current ml-0.5"></i>
                             </button>
-                            <div class="flex-1">
+                            <div class="flex-1 min-w-0">
                                 <div class="flex justify-between text-xs text-gray-400 mb-1.5">
-                                    <span>Transmissão em Tempo Real</span>
-                                    <span class="text-neon-500 font-medium">Conectado</span>
+                                    <span id="stream-connection-text" class="truncate">Clique no Play para ouvir</span>
+                                    <span id="stream-status-pill" class="text-neon-500 font-medium shrink-0 ml-2">Pronto</span>
                                 </div>
-                                <div class="w-full h-1.5 bg-dark-700 rounded-full overflow-hidden">
-                                    <div class="w-full h-full bg-neon-500 rounded-full"></div>
+                                <!-- Volume Slider -->
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="toggleMute()" aria-label="Mutar" class="text-gray-400 hover:text-neon-500 transition-colors">
+                                        <i data-lucide="volume-2" id="volume-icon" class="w-4 h-4"></i>
+                                    </button>
+                                    <input 
+                                        type="range" 
+                                        id="volume-slider" 
+                                        min="0" 
+                                        max="1" 
+                                        step="0.05" 
+                                        value="0.85" 
+                                        oninput="changeVolume(this.value)"
+                                        class="w-full h-1.5 bg-dark-700 rounded-lg appearance-none cursor-pointer accent-neon-500"
+                                    >
                                 </div>
                             </div>
-                            <button onclick="showToast('Link de pedido rápido simulado!')" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-medium text-gray-200 border border-dark-600 flex items-center gap-1.5 transition-colors">
-                                <i data-lucide="message-square-plus" class="w-4 h-4 text-neon-500"></i>
-                                Pedir
+                            <button onclick="fetchRadioMetadata(true)" title="Atualizar metadados agora" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-medium text-gray-200 border border-dark-600 flex items-center gap-1.5 transition-colors shrink-0">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-neon-500"></i>
+                                Sync
                             </button>
                         </div>
                     </div>
@@ -803,364 +822,319 @@
             renderProducts();
             updateCartUI();
             lucide.createIcons();
-            startListenerSimulation();
+            initRealRadioPlayer();
         });
+// ... existing code ... -->
+        // 6. Player Real Integrado à API Transmissão Digital + Apple Music Cover Fallback
+        const RADIO_API_URL = "http://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
+        let currentStreamUrl = "";
+        let lastFetchedTrack = "";
+        let isAudioPlaying = false;
 
-        // Formatação em Real (BRL)
-        function formatBRL(value) {
-            return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-        }
+        function initRealRadioPlayer() {
+            const audio = document.getElementById("radio-stream-audio");
+            audio.volume = 0.85;
 
-        // Renderiza os botões de categoria
-        function renderCategories() {
-            const container = document.getElementById("category-filters");
-            container.innerHTML = categories.map(cat => {
-                const isActive = cat === activeCategory;
-                return `
-                    <button 
-                        onclick="filterByCategory('${cat}')"
-                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                            isActive 
-                            ? 'bg-neon-500 text-dark-950 shadow-neon' 
-                            : 'bg-dark-900 text-gray-300 hover:bg-dark-700 hover:text-white border border-dark-600'
-                        }"
-                    >
-                        ${cat}
-                    </button>
-                `;
-            }).join("");
-        }
+            // Pausa animações até o usuário iniciar o áudio
+            setEqualizerState(false);
 
-        function filterByCategory(category) {
-            activeCategory = category;
-            renderCategories();
-            renderProducts();
-        }
-
-        function handleSearch(query) {
-            searchQuery = query.toLowerCase().trim();
-            renderProducts();
-        }
-
-        function resetFilters() {
-            activeCategory = "Todos";
-            searchQuery = "";
-            document.getElementById("search-input").value = "";
-            renderCategories();
-            renderProducts();
-        }
-
-        function focusSearch() {
-            const input = document.getElementById("search-input");
-            input.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(() => input.focus(), 400);
-        }
-
-        // Renderiza os cards de produtos
-        function renderProducts() {
-            const grid = document.getElementById("products-grid");
-            const emptyState = document.getElementById("empty-state");
-
-            const filtered = products.filter(p => {
-                const matchesCat = activeCategory === "Todos" || p.category === activeCategory;
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || 
-                                      p.shortDesc.toLowerCase().includes(searchQuery) ||
-                                      p.category.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
+            audio.addEventListener("playing", () => {
+                isAudioPlaying = true;
+                updatePlayButtonUI(true);
+                setEqualizerState(true);
+                document.getElementById("stream-connection-text").textContent = "Transmissão Ao Vivo";
+                document.getElementById("stream-status-pill").textContent = "No Ar";
             });
 
-            if (filtered.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
+            audio.addEventListener("pause", () => {
+                isAudioPlaying = false;
+                updatePlayButtonUI(false);
+                setEqualizerState(false);
+                document.getElementById("stream-connection-text").textContent = "Transmissão pausada";
+                document.getElementById("stream-status-pill").textContent = "Pausado";
+            });
+
+            audio.addEventListener("waiting", () => {
+                document.getElementById("stream-connection-text").textContent = "Conectando ao streaming...";
+                document.getElementById("stream-status-pill").textContent = "Buffer...";
+            });
+
+            audio.addEventListener("error", () => {
+                isAudioPlaying = false;
+                updatePlayButtonUI(false);
+                setEqualizerState(false);
+                document.getElementById("stream-connection-text").textContent = "Falha no fluxo de áudio";
+                document.getElementById("stream-status-pill").textContent = "Reconectando";
+            });
+
+            // Busca inicial e atualização automática a cada 12 segundos
+            fetchRadioMetadata(false);
+            setInterval(() => fetchRadioMetadata(false), 12000);
+        }
+
+        async function fetchJsonWithCorsFallback(url) {
+            // 1ª tentativa: Fetch direto (adicionando timestamp para evitar cache)
+            const cacheBuster = `${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+            try {
+                const directRes = await fetch(cacheBuster, { cache: "no-store" });
+                if (directRes.ok) {
+                    return await directRes.json();
+                }
+            } catch (err) {
+                // Ignora erro de Mixed Content / CORS e segue para proxies
+            }
+
+            // 2ª tentativa: Proxy AllOrigins (resolve HTTPS -> HTTP e CORS)
+            try {
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(cacheBuster)}`;
+                const proxyRes = await fetch(proxyUrl);
+                if (proxyRes.ok) {
+                    const wrapper = await proxyRes.json();
+                    if (wrapper && wrapper.contents) {
+                        return JSON.parse(wrapper.contents);
+                    }
+                }
+            } catch (err) {
+                // Tenta próximo fallback
+            }
+
+            // 3ª tentativa: CorsProxy.io
+            const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(cacheBuster)}`;
+            const fallbackRes = await fetch(corsProxyUrl);
+            if (!fallbackRes.ok) throw new Error("Não foi possível ler a API da rádio");
+            return await fallbackRes.json();
+        }
+
+        async function fetchRadioMetadata(manual = false) {
+            if (manual) showToast("Sincronizando dados da rádio...");
+
+            try {
+                const data = await fetchJsonWithCorsFallback(RADIO_API_URL);
+                if (!data) return;
+
+                // Extrai nome da emissora
+                const stationName = data.titulo || data.nome_radio || data.radio || "Web Rádio Ao Vivo";
+                document.getElementById("radio-station-title").textContent = stationName;
+
+                // Extrai ouvintes conectados
+                const listeners = data.ouvintes_conectados ?? data.ouvintes ?? data.listeners ?? data.espectadores;
+                if (listeners !== undefined && listeners !== null && listeners !== "") {
+                    document.getElementById("live-listeners").textContent = listeners;
+                }
+
+                // Monta ou extrai a URL de áudio (Shoutcast / Icecast / Transmissão Digital)
+                let resolvedStream = data.url_streaming || data.streaming || data.stream_url || data.url || "";
+                if (!resolvedStream && data.ip && data.porta) {
+                    const mount = data.mount || data.ponto_montagem || "/stream";
+                    const cleanMount = mount.startsWith("/") ? mount : `/${mount}`;
+                    resolvedStream = `http://${data.ip}:${data.porta}${cleanMount}`;
+                }
+                // Se não vier no JSON, utiliza o endpoint padrão de stream do servidor
+                if (!resolvedStream) {
+                    resolvedStream = "http://transmissaodigital.com:8000/stream";
+                }
+
+                if (resolvedStream && resolvedStream !== currentStreamUrl) {
+                    currentStreamUrl = resolvedStream;
+                    const audio = document.getElementById("radio-stream-audio");
+                    if (!isAudioPlaying) {
+                        audio.src = currentStreamUrl;
+                    }
+                }
+
+                // Extrai música atual e separa Artista - Música
+                const rawSong = (data.musica_atual || data.song || data.musica || data.now_playing || "Programação Musical").trim();
+                updateTrackDisplay(rawSong);
+
+                // Verifica se mudou a faixa para atualizar a capa
+                if (rawSong !== lastFetchedTrack || manual) {
+                    lastFetchedTrack = rawSong;
+                    const apiCover = data.capa_musica || data.capa || data.cover || data.imagem || "";
+                    await resolveAlbumArtwork(rawSong, apiCover);
+                }
+            } catch (error) {
+                console.warn("Aviso ao consultar API da Rádio:", error);
+                if (manual) showToast("Não foi possível atualizar agora. Tentando novamente em instantes.");
+            }
+        }
+
+        function updateTrackDisplay(rawSong) {
+            const titleEl = document.getElementById("track-title");
+            const artistEl = document.getElementById("track-artist");
+
+            if (rawSong.includes(" - ")) {
+                const parts = rawSong.split(" - ");
+                const artist = parts[0].trim();
+                const song = parts.slice(1).join(" - ").trim();
+                titleEl.textContent = song || rawSong;
+                titleEl.title = song || rawSong;
+                artistEl.textContent = artist || "Ao Vivo";
+            } else {
+                titleEl.textContent = rawSong;
+                titleEl.title = rawSong;
+                artistEl.textContent = "Transmissão Ao Vivo";
+            }
+        }
+
+        function isValidApiCover(url) {
+            if (!url || typeof url !== "string") return false;
+            const clean = url.trim().toLowerCase();
+            if (!clean.startsWith("http")) return false;
+            // Ignora imagens genéricas/padrão comuns de painéis de streaming
+            const invalidPatterns = ["sem_capa", "semcapa", "nocover", "no-cover", "default", "padrao", "null", "undefined"];
+            return !invalidPatterns.some(pattern => clean.includes(pattern));
+        }
+
+        async function resolveAlbumArtwork(songQuery, apiCoverUrl) {
+            const imgEl = document.getElementById("track-cover-img");
+            const fallbackEl = document.getElementById("track-cover-fallback");
+
+            // 1º: Tenta usar a capa vinda diretamente da API da Rádio
+            if (isValidApiCover(apiCoverUrl)) {
+                imgEl.onload = () => {
+                    imgEl.classList.remove("hidden");
+                    fallbackEl.classList.add("hidden");
+                };
+                imgEl.onerror = async () => {
+                    // Se a imagem da API quebrar, busca no Apple Music
+                    await fetchAppleMusicCover(songQuery);
+                };
+                imgEl.src = apiCoverUrl;
                 return;
             }
 
-            emptyState.classList.add("hidden");
-
-            grid.innerHTML = filtered.map(product => `
-                <article class="bg-dark-800 rounded-2xl border border-dark-600 hover:border-neon-500/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-neon group relative overflow-hidden">
-                    
-                    <!-- Top Row: Icon & Badge -->
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-dark-900 border border-dark-600 group-hover:border-neon-500/50 flex items-center justify-center text-neon-500 transition-colors">
-                                <i data-lucide="${product.icon}" class="w-6 h-6"></i>
-                            </div>
-                            ${product.badge ? `
-                                <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${
-                                    product.category === 'Combos' 
-                                    ? 'bg-neon-500 text-dark-950' 
-                                    : 'bg-neon-500/15 text-neon-500 border border-neon-500/30'
-                                }">
-                                    ${product.badge}
-                                </span>
-                            ` : `<span class="text-xs text-gray-500 font-medium">${product.category}</span>`}
-                        </div>
-
-                        <!-- Title & Short Description -->
-                        <h3 class="font-display font-bold text-lg text-white group-hover:text-neon-500 transition-colors mb-2">
-                            ${product.name}
-                        </h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                            ${product.shortDesc}
-                        </p>
-
-                        <!-- Key Highlights -->
-                        <ul class="space-y-2 mb-6 border-t border-dark-700/70 pt-4">
-                            ${product.features.slice(0, 3).map(feat => `
-                                <li class="flex items-center gap-2 text-xs text-gray-300">
-                                    <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0"></i>
-                                    <span>${feat}</span>
-                                </li>
-                            `).join("")}
-                        </ul>
-                    </div>
-
-                    <!-- Footer: Price & Actions -->
-                    <div class="pt-4 border-t border-dark-700">
-                        <div class="flex items-baseline justify-between mb-4">
-                            <div>
-                                <span class="text-[11px] text-gray-400 block">Pagamento único</span>
-                                <span class="font-display font-black text-2xl text-white">${formatBRL(product.price)}</span>
-                            </div>
-                            <span class="text-xs text-neon-500 font-medium">Entrega Imediata</span>
-                        </div>
-
-                        <div class="grid grid-cols-5 gap-2">
-                            <button 
-                                onclick="openProductModal(${product.id})" 
-                                class="col-span-2 py-3 px-3 rounded-xl bg-dark-900 hover:bg-dark-700 text-gray-200 border border-dark-600 text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
-                            >
-                                <i data-lucide="eye" class="w-4 h-4 text-neon-500"></i>
-                                Detalhes
-                            </button>
-                            <button 
-                                onclick="addToCart(${product.id})" 
-                                class="col-span-3 py-3 px-3 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-extrabold text-xs shadow-neon transition-all flex items-center justify-center gap-1.5 active:scale-95"
-                            >
-                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-                                Comprar
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            `).join("");
-
-            lucide.createIcons();
+            // 2º: Quando não houver capa na API da rádio, busca na API do Apple Music (iTunes)
+            await fetchAppleMusicCover(songQuery);
         }
 
-        // 4. Modal de Detalhes do Produto
-        function openProductModal(id) {
-            const product = products.find(p => p.id === id);
-            if (!product) return;
+        async function fetchAppleMusicCover(songQuery) {
+            const imgEl = document.getElementById("track-cover-img");
+            const fallbackEl = document.getElementById("track-cover-fallback");
 
-            document.getElementById("modal-category").textContent = product.category;
-            const badgeEl = document.getElementById("modal-badge");
-            if (product.badge) {
-                badgeEl.textContent = product.badge;
-                badgeEl.classList.remove("hidden");
-            } else {
-                badgeEl.classList.add("hidden");
-            }
+            // Limpa termos extras como "(Ao Vivo)", "[Explicit]", etc. para melhorar a busca no Apple Music
+            const cleanQuery = songQuery
+                .replace(/\(.*?\)|\[.*?\]/g, "")
+                .replace(/feat\.|ft\./gi, "")
+                .trim();
 
-            document.getElementById("modal-title").textContent = product.name;
-            document.getElementById("modal-description").textContent = product.fullDesc;
-            document.getElementById("modal-preview-box").innerHTML = product.previewHTML;
-            document.getElementById("modal-price").textContent = formatBRL(product.price);
-
-            document.getElementById("modal-features").innerHTML = product.features.map(f => `
-                <li class="flex items-start gap-2">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
-                    <span>${f}</span>
-                </li>
-            `).join("");
-
-            const addBtn = document.getElementById("modal-add-btn");
-            addBtn.onclick = () => {
-                addToCart(product.id);
-                closeProductModal();
-            };
-
-            const modal = document.getElementById("product-modal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            lucide.createIcons();
-        }
-
-        function closeProductModal() {
-            const modal = document.getElementById("product-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        function openDemoModal() {
-            openProductModal(1); // Abre o modal do Player HTML5 Pro como demo rápida
-        }
-
-        // 5. Lógica do Carrinho de Compras Lateral
-        function toggleCart() {
-            const drawer = document.getElementById("cart-drawer");
-            const overlay = document.getElementById("cart-overlay");
-            const isClosed = drawer.classList.contains("translate-x-full");
-
-            if (isClosed) {
-                drawer.classList.remove("translate-x-full");
-                overlay.classList.remove("hidden");
-            } else {
-                drawer.classList.add("translate-x-full");
-                overlay.classList.add("hidden");
-            }
-        }
-
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const existing = cart.find(item => item.id === productId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
-
-            updateCartUI();
-            showToast(`"${product.name}" adicionado ao carrinho!`);
-        }
-
-        function updateQty(productId, delta) {
-            const index = cart.findIndex(item => item.id === productId);
-            if (index === -1) return;
-
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            updateCartUI();
-        }
-
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const container = document.getElementById("cart-items-container");
-            const footer = document.getElementById("cart-footer");
-            const badge = document.getElementById("cart-badge");
-
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            badge.textContent = totalItems;
-            if (totalItems > 0) {
-                badge.classList.remove("scale-0");
-                badge.classList.add("scale-100");
-            } else {
-                badge.classList.add("scale-0");
-                badge.classList.remove("scale-100");
-            }
-
-            if (cart.length === 0) {
-                footer.classList.add("hidden");
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <div class="w-16 h-16 rounded-full bg-dark-800 border border-dark-700 flex items-center justify-center text-gray-500 mb-4">
-                            <i data-lucide="shopping-cart" class="w-8 h-8"></i>
-                        </div>
-                        <h4 class="text-white font-bold text-base mb-1">Seu carrinho está vazio</h4>
-                        <p class="text-gray-400 text-xs max-w-xs mb-6">Explore nossos plugins e turbine o site da sua Web Rádio hoje mesmo.</p>
-                        <button onclick="toggleCart()" class="px-5 py-2.5 rounded-xl bg-neon-500 text-dark-950 font-bold text-xs hover:bg-neon-400 transition-colors">
-                            Ver Catálogo
-                        </button>
-                    </div>
-                `;
-                lucide.createIcons();
+            if (!cleanQuery || cleanQuery.toLowerCase() === "programação musical") {
+                showFallbackCover();
                 return;
             }
 
-            footer.classList.remove("hidden");
+            try {
+                const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=music&entity=song&limit=1`;
+                const response = await fetch(itunesUrl);
+                if (!response.ok) throw new Error("Falha na busca Apple Music");
 
-            container.innerHTML = cart.map(item => `
-                <div class="bg-dark-800 p-4 rounded-xl border border-dark-700 flex items-center justify-between gap-3">
-                    <div class="min-w-0 flex-1">
-                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-                        <span class="text-xs text-neon-500 font-semibold">${formatBRL(item.price)}</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <div class="flex items-center bg-dark-900 rounded-lg border border-dark-600">
-                            <button onclick="updateQty(${item.id}, -1)" class="px-2.5 py-1 text-gray-400 hover:text-white font-bold">-</button>
-                            <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)" class="px-2.5 py-1 text-gray-400 hover:text-white font-bold">+</button>
-                        </div>
-                        <button onclick="removeFromCart(${item.id})" aria-label="Remover" class="p-1.5 text-gray-500 hover:text-red-400 transition-colors">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join("");
+                const json = await response.json();
+                if (json.results && json.results.length > 0 && json.results[0].artworkUrl100) {
+                    // Converte 100x100 para alta resolução 600x600
+                    const highResCover = json.results[0].artworkUrl100.replace("100x100bb", "600x600bb");
+                    imgEl.onload = () => {
+                        imgEl.classList.remove("hidden");
+                        fallbackEl.classList.add("hidden");
+                    };
+                    imgEl.onerror = () => showFallbackCover();
+                    imgEl.src = highResCover;
+                } else {
+                    showFallbackCover();
+                }
+            } catch (err) {
+                showFallbackCover();
+            }
+        }
 
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const discount = selectedPayment === "PIX" ? subtotal * 0.10 : 0;
-            const total = subtotal - discount;
+        function showFallbackCover() {
+            const imgEl = document.getElementById("track-cover-img");
+            const fallbackEl = document.getElementById("track-cover-fallback");
+            imgEl.classList.add("hidden");
+            imgEl.src = "";
+            fallbackEl.classList.remove("hidden");
+        }
 
-            document.getElementById("cart-subtotal").textContent = formatBRL(subtotal);
-            document.getElementById("cart-pix-discount").textContent = selectedPayment === "PIX" ? `- ${formatBRL(discount)}` : "R$ 0,00";
-            document.getElementById("cart-total").textContent = formatBRL(total);
+        function toggleHeroAudio() {
+            const audio = document.getElementById("radio-stream-audio");
 
+            if (!currentStreamUrl) {
+                currentStreamUrl = "http://transmissaodigital.com:8000/stream";
+            }
+
+            if (audio.paused) {
+                // Reconecta ao fluxo ao vivo mais recente evitando atraso de buffer
+                audio.src = `${currentStreamUrl}${currentStreamUrl.includes('?') ? '&' : '?'}nocache=${Date.now()}`;
+                document.getElementById("stream-connection-text").textContent = "Conectando ao streaming...";
+                document.getElementById("stream-status-pill").textContent = "Carregando";
+
+                audio.play().catch(err => {
+                    console.warn("Erro ao iniciar reprodução:", err);
+                    document.getElementById("stream-connection-text").textContent = "Clique novamente para liberar áudio";
+                    document.getElementById("stream-status-pill").textContent = "Bloqueado";
+                    showToast("Interaja com o player para iniciar o áudio.");
+                });
+            } else {
+                audio.pause();
+            }
+        }
+
+        function updatePlayButtonUI(playing) {
+            const btn = document.getElementById("hero-play-btn");
+            if (playing) {
+                btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i>`;
+            } else {
+                btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>`;
+            }
             lucide.createIcons();
         }
 
-        function selectPayment(method) {
-            selectedPayment = method;
-            const pixBtn = document.getElementById("pay-pix-btn");
-            const cardBtn = document.getElementById("pay-card-btn");
-
-            if (method === "PIX") {
-                pixBtn.className = "py-2 px-3 rounded-xl border border-neon-500 bg-neon-500/15 text-neon-500 text-xs font-bold flex items-center justify-center gap-1.5";
-                cardBtn.className = "py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-gray-400 text-xs font-bold flex items-center justify-center gap-1.5";
-            } else {
-                cardBtn.className = "py-2 px-3 rounded-xl border border-neon-500 bg-neon-500/15 text-neon-500 text-xs font-bold flex items-center justify-center gap-1.5";
-                pixBtn.className = "py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-gray-400 text-xs font-bold flex items-center justify-center gap-1.5";
-            }
-            updateCartUI();
-        }
-
-        function finalizeOrder() {
-            if (cart.length === 0) return;
-
-            const radioName = document.getElementById("checkout-radio-name").value.trim() || "Minha Web Rádio";
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const total = selectedPayment === "PIX" ? subtotal * 0.90 : subtotal;
-
-            let message = `Olá! Gostaria de adquirir os seguintes plugins na *RadioPlugin Pro*:\n\n`;
-            message += `📻 *Rádio:* ${radioName}\n`;
-            message += `💳 *Pagamento:* ${selectedPayment}\n\n`;
-            message += `*Itens do Pedido:*\n`;
-            cart.forEach(item => {
-                message += `• ${item.qty}x ${item.name} (${formatBRL(item.price * item.qty)})\n`;
-            });
-            message += `\n💰 *Total Final:* ${formatBRL(total)}`;
-
-            const whatsappUrl = `https://wa.me/5511999998888?text=${encodeURIComponent(message)}`;
-            window.open(whatsappUrl, "_blank");
-            showToast("Redirecionando para atendimento no WhatsApp...");
-        }
-
-        // 6. Interações Extras (Hero Player, FAQ, Menu Mobile, Toasts)
-        let heroPlaying = true;
-        function toggleHeroAudio(btn) {
-            heroPlaying = !heroPlaying;
+        function setEqualizerState(running) {
             const disc = document.getElementById("hero-disc");
             const bars = document.querySelectorAll(".eq-bar");
 
-            if (heroPlaying) {
-                btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i>`;
-                disc.style.animationPlayState = "running";
-                bars.forEach(b => b.style.animationPlayState = "running");
-                showToast("Transmissão demo retomada");
+            if (disc) {
+                if (running) {
+                    disc.classList.add("animate-spin");
+                    disc.style.animationDuration = "6s";
+                    disc.style.animationPlayState = "running";
+                } else {
+                    disc.style.animationPlayState = "paused";
+                }
+            }
+
+            bars.forEach(b => {
+                b.style.animationPlayState = running ? "running" : "paused";
+            });
+        }
+
+        function changeVolume(val) {
+            const audio = document.getElementById("radio-stream-audio");
+            audio.volume = parseFloat(val);
+            audio.muted = audio.volume === 0;
+            updateVolumeIcon();
+        }
+
+        function toggleMute() {
+            const audio = document.getElementById("radio-stream-audio");
+            const slider = document.getElementById("volume-slider");
+            audio.muted = !audio.muted;
+            if (!audio.muted && audio.volume === 0) {
+                audio.volume = 0.85;
+                slider.value = 0.85;
+            }
+            updateVolumeIcon();
+        }
+
+        function updateVolumeIcon() {
+            const audio = document.getElementById("radio-stream-audio");
+            const icon = document.getElementById("volume-icon");
+            if (!icon) return;
+
+            if (audio.muted || audio.volume === 0) {
+                icon.setAttribute("data-lucide", "volume-x");
+            } else if (audio.volume < 0.5) {
+                icon.setAttribute("data-lucide", "volume-1");
             } else {
-                btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current"></i>`;
-                disc.style.animationPlayState = "paused";
-                bars.forEach(b => b.style.animationPlayState = "paused");
-                showToast("Transmissão demo pausada");
+                icon.setAttribute("data-lucide", "volume-2");
             }
             lucide.createIcons();
         }
