@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RadioPlugin Pro | Plugins e Soluções para Web Rádio Buteco</title>
+    <title>RadioPlugin Pro | Plugins e Soluções para Web Rádio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Montserrat -->
@@ -130,6 +130,12 @@
 
                 <!-- Action Icons -->
                 <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Voice Agent Header Trigger -->
+                    <button onclick="toggleVoiceWidget(true)" aria-label="Abrir Assistente de Voz IA" class="px-3 py-2 rounded-xl bg-neon-500/10 hover:bg-neon-500/20 text-neon-500 border border-neon-500/40 text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <i data-lucide="mic" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Consultor IA</span>
+                    </button>
+
                     <!-- Quick Search Scroll Button -->
                     <button onclick="focusSearch()" aria-label="Buscar plugin" class="p-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-gray-300 hover:text-neon-500 border border-dark-600 transition-all">
                         <i data-lucide="search" class="w-5 h-5"></i>
@@ -187,9 +193,9 @@
                             <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
                             Ver Catálogo de Plugins
                         </a>
-                        <button onclick="openDemoModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-semibold text-base border border-dark-600 hover:border-neon-500/50 transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="play-circle" class="w-5 h-5 text-neon-500"></i>
-                            Testar Player Demo
+                        <button onclick="toggleVoiceWidget(true)" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-semibold text-base border border-dark-600 hover:border-neon-500/50 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="audio-waveform" class="w-5 h-5 text-neon-500"></i>
+                            Falar com Locutor IA
                         </button>
                     </div>
 
@@ -536,6 +542,153 @@
             Suporte Online
         </span>
     </a>
+
+    <!-- FLOATING FISH AI VOICE AGENT WIDGET (BOTTOM LEFT) -->
+    <div id="fish-voice-container" class="fixed bottom-6 left-6 z-40">
+        <!-- Launcher Button -->
+        <button id="fish-voice-launcher" onclick="toggleVoiceWidget()" aria-label="Abrir Locutor & Consultor IA Fish Audio" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-dark-900/95 hover:bg-dark-800 border border-neon-500/60 shadow-neon-strong transition-all group">
+            <div class="relative w-10 h-10 rounded-xl bg-neon-500 text-dark-950 flex items-center justify-center shrink-0">
+                <i data-lucide="bot" class="w-6 h-6 stroke-[2.2]"></i>
+                <span id="voice-agent-status-dot" class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-dark-900"></span>
+            </div>
+            <div class="text-left pr-1">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-neon-500">Fish Audio AI</span>
+                <span class="block text-xs sm:text-sm font-bold text-white group-hover:text-neon-400 transition-colors">Locutor & Consultor IA</span>
+            </div>
+        </button>
+
+        <!-- Expanded Voice Agent Panel -->
+        <div id="fish-voice-panel" class="hidden w-[calc(100vw-3rem)] sm:w-96 bg-dark-900/95 backdrop-blur-xl border border-dark-600 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+            <!-- Header -->
+            <div class="p-4 bg-dark-800 border-b border-dark-700 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-neon-500/15 border border-neon-500/40 text-neon-500 flex items-center justify-center shrink-0">
+                        <i data-lucide="audio-waveform" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 class="text-sm font-bold text-white truncate">Locutor & Consultor IA</h4>
+                        <p id="fish-engine-badge" class="text-[11px] text-neon-500 truncate">Fish Audio TTS + Voz pt-BR</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openBackendExportModal()" title="Baixar Pacote Backend (.env + Node.js)" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-gray-300 hover:text-neon-500 transition-colors">
+                        <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="toggleFishSettings()" title="Configurar FISH_API_KEY" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-gray-300 hover:text-neon-500 transition-colors">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="toggleVoiceWidget(false)" title="Minimizar" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- API Key & Voice Settings Drawer (Collapsible) -->
+            <div id="fish-settings-box" class="hidden p-4 bg-dark-950 border-b border-dark-700 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-neon-500 uppercase tracking-wider">Configuração Fish Audio</span>
+                    <span id="fish-key-status-pill" class="px-2 py-0.5 rounded bg-dark-800 text-gray-400">Modo Fallback</span>
+                </div>
+                <div>
+                    <label for="fish-api-key-input" class="block text-gray-400 mb-1">Chave API (<code>FISH_API_KEY</code>)</label>
+                    <div class="flex items-center gap-1.5">
+                        <input type="password" id="fish-api-key-input" placeholder="sk-fish-..." class="flex-1 px-3 py-2 rounded-lg bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-white text-xs font-mono">
+                        <button type="button" onclick="toggleFishKeyVisibility()" title="Mostrar/Ocultar chave" class="p-2 rounded-lg bg-dark-800 border border-dark-600 text-gray-300 hover:text-white">
+                            <i data-lucide="eye" id="fish-key-eye-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="fish-voice-id-input" class="block text-gray-400 mb-1">Voice Reference ID (Opcional)</label>
+                    <input type="text" id="fish-voice-id-input" placeholder="Deixe vazio para voz padrão Fish Audio" class="w-full px-3 py-2 rounded-lg bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-white text-xs font-mono">
+                </div>
+                <p class="text-[11px] text-amber-400/90 leading-relaxed">
+                    Segurança: Sua chave fica salva apenas no <code>localStorage</code> deste navegador e nunca é gravada no código. Para produção pública, use o backend Node.js com <code>.env</code> fora do Git.
+                </p>
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="button" onclick="saveFishSettings()" class="flex-1 py-2 rounded-lg bg-neon-500 hover:bg-neon-400 text-dark-950 font-bold text-xs transition-colors">
+                        Salvar Chave Localmente
+                    </button>
+                    <button type="button" onclick="clearFishSettings()" class="px-3 py-2 rounded-lg bg-dark-800 hover:bg-dark-700 text-gray-300 border border-dark-600 text-xs transition-colors">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conversation Feed -->
+            <div id="fish-chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-dark-900/70">
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-3 text-gray-200 leading-relaxed">
+                    <span class="text-neon-500 font-bold block mb-1">Locutor IA • RadioPlugin Pro</span>
+                    Olá! Sou o consultor de voz da <strong>RadioPlugin Pro</strong>. Pergunte sobre nossos plugins HTML5, pedidos musicais no WhatsApp, configuração de streaming <strong>128 kbps • AAC+</strong> ou peça para eu recomendar um combo!
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="px-3 py-2 bg-dark-950/70 border-t border-dark-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="sendVoicePrompt('Qual o melhor player HTML5 para minha rádio?')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 border border-dark-600 text-[11px] text-gray-300 whitespace-nowrap transition-colors">
+                    Player HTML5
+                </button>
+                <button type="button" onclick="sendVoicePrompt('Quero receber pedidos musicais no WhatsApp')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 border border-dark-600 text-[11px] text-gray-300 whitespace-nowrap transition-colors">
+                    Pedidos WhatsApp
+                </button>
+                <button type="button" onclick="sendVoicePrompt('Me indique um combo completo com desconto')" class="px-2.5 py-1 rounded-full bg-dark-800 hover:bg-dark-700 border border-dark-600 text-[11px] text-gray-300 whitespace-nowrap transition-colors">
+                    Combos OFF
+                </button>
+            </div>
+
+            <!-- Voice & Text Input Bar -->
+            <div class="p-3 bg-dark-800 border-t border-dark-700 flex items-center gap-2">
+                <button type="button" id="fish-mic-btn" onclick="toggleVoiceRecognition()" title="Falar no microfone (pt-BR)" class="w-10 h-10 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 flex items-center justify-center shrink-0 shadow-neon transition-all">
+                    <i data-lucide="mic" id="fish-mic-icon" class="w-5 h-5"></i>
+                </button>
+                <input type="text" id="fish-text-input" onkeydown="if(event.key==='Enter') handleFishTextSubmit()" placeholder="Fale ou digite sua dúvida..." class="flex-1 px-3 py-2.5 rounded-xl bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-xs text-white placeholder-gray-500">
+                <button type="button" onclick="handleFishTextSubmit()" aria-label="Enviar mensagem" class="p-2.5 rounded-xl bg-dark-700 hover:bg-neon-500 hover:text-dark-950 text-neon-500 transition-colors shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <audio id="fish-tts-audio" class="hidden"></audio>
+        </div>
+    </div>
+
+    <!-- BACKEND EXPORT MODAL (.ENV + GITIGNORE + SERVER.JS) -->
+    <div id="backend-export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-800 border border-dark-600 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-dark-700 sticky top-0 bg-dark-800 z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-neon-500"></i>
+                    <h3 class="font-display font-bold text-lg text-white">Backend Seguro Fish AI Agent (<code>.env</code> fora do Git)</h3>
+                </div>
+                <button onclick="closeBackendExportModal()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 text-xs">
+                <p class="text-gray-300 leading-relaxed">
+                    Para rodar o agente em produção sem expor sua <code>FISH_API_KEY</code> no navegador, utilize este servidor proxy Node.js/Express. Ele lê a chave exclusivamente do arquivo <code>.env</code> local e mantém o <code>.env</code> bloqueado no <code>.gitignore</code>.
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="selectBackendFile('server.js')" id="tab-server" class="px-3 py-1.5 rounded-lg bg-neon-500 text-dark-950 font-bold">server.js</button>
+                    <button type="button" onclick="selectBackendFile('.env.example')" id="tab-env" class="px-3 py-1.5 rounded-lg bg-dark-700 text-gray-300 font-bold">.env.example</button>
+                    <button type="button" onclick="selectBackendFile('.gitignore')" id="tab-git" class="px-3 py-1.5 rounded-lg bg-dark-700 text-gray-300 font-bold">.gitignore</button>
+                    <button type="button" onclick="selectBackendFile('package.json')" id="tab-pkg" class="px-3 py-1.5 rounded-lg bg-dark-700 text-gray-300 font-bold">package.json</button>
+                </div>
+
+                <div class="relative">
+                    <pre id="backend-code-preview" class="p-4 rounded-xl bg-dark-950 border border-dark-700 text-emerald-300 font-mono text-[11px] overflow-x-auto max-h-64 leading-relaxed"></pre>
+                    <button type="button" onclick="copyCurrentBackendFile()" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-neon-500 hover:text-dark-950 text-white border border-dark-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Arquivo
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 border-t border-dark-700 bg-dark-900/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-gray-400">Execute: <code class="text-neon-500">cp .env.example .env && npm install && npm start</code></span>
+                <button type="button" onclick="downloadAllBackendFiles()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-bold text-xs shadow-neon flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Baixar Todos os Arquivos
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- PRODUCT DETAILS MODAL -->
     <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
@@ -1239,4 +1392,456 @@
         }
 
         function updatePlayButtonUI(playing) {
-// ... existing code ... -->
+            const icon = document.getElementById("hero-play-icon");
+            const disc = document.getElementById("hero-disc");
+            if (playing) {
+                icon.setAttribute("data-lucide", "pause");
+                icon.classList.remove("ml-0.5");
+                if (disc) disc.classList.add("animate-spin");
+            } else {
+                icon.setAttribute("data-lucide", "play");
+                icon.classList.add("ml-0.5");
+                if (disc) disc.classList.remove("animate-spin");
+            }
+            lucide.createIcons();
+        }
+
+        function setEqualizerState(active) {
+            const bars = document.querySelectorAll("#hero-equalizer .eq-bar");
+            bars.forEach(bar => {
+                bar.style.animationPlayState = active ? "running" : "paused";
+                if (!active) bar.style.height = "18%";
+            });
+        }
+
+        function changeVolume(val) {
+            const audio = document.getElementById("radio-stream-audio");
+            audio.volume = parseFloat(val);
+            const volIcon = document.getElementById("volume-icon");
+            if (parseFloat(val) === 0) {
+                volIcon.setAttribute("data-lucide", "volume-x");
+            } else if (parseFloat(val) < 0.5) {
+                volIcon.setAttribute("data-lucide", "volume-1");
+            } else {
+                volIcon.setAttribute("data-lucide", "volume-2");
+            }
+            lucide.createIcons();
+        }
+
+        function toggleMute() {
+            const audio = document.getElementById("radio-stream-audio");
+            const slider = document.getElementById("volume-slider");
+            if (audio.volume > 0) {
+                audio.dataset.prevVol = audio.volume;
+                audio.volume = 0;
+                slider.value = 0;
+                changeVolume(0);
+            } else {
+                const prev = audio.dataset.prevVol || 0.85;
+                audio.volume = prev;
+                slider.value = prev;
+                changeVolume(prev);
+            }
+        }
+
+        // 7. Assistente de Voz IA (Fish Audio TTS + Web Speech Recognition/Synthesis Fallback)
+        const FISH_STORAGE_KEY = "radioplugin_fish_api_key";
+        const FISH_VOICE_ID_KEY = "radioplugin_fish_voice_id";
+        let speechRecognition = null;
+        let isRecognizing = false;
+        let activeBackendTab = "server.js";
+
+        const backendFilesMap = {
+            "server.js": `import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+
+// Carrega FISH_API_KEY exclusivamente do arquivo .env local
+dotenv.config();
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const FISH_API_KEY = process.env.FISH_API_KEY;
+if (!FISH_API_KEY) {
+  console.error('ERRO: Adicione FISH_API_KEY=sua_chave no arquivo .env antes de iniciar.');
+  process.exit(1);
+}
+
+// Endpoint seguro para síntese de voz via Fish Audio API
+app.post('/api/fish-tts', async (req, res) => {
+  try {
+    const { text, reference_id } = req.body;
+    if (!text) return res.status(400).json({ error: 'Texto obrigatório.' });
+
+    const payload = {
+      text,
+      format: 'mp3',
+      latency: 'balanced'
+    };
+    if (reference_id) payload.reference_id = reference_id;
+
+    const fishRes = await fetch('https://api.fish.audio/v1/tts', {
+      method: 'POST',
+      headers: {
+        'Authorization': \`Bearer \${FISH_API_KEY}\`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!fishRes.ok) {
+      const errText = await fishRes.text();
+      return res.status(fishRes.status).json({ error: errText });
+    }
+
+    const audioBuffer = Buffer.from(await fishRes.arrayBuffer());
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.send(audioBuffer);
+  } catch (err) {
+    res.status(500).json({ error: 'Falha ao conectar com Fish Audio API.' });
+  }
+});
+
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(\`Servidor Fish AI Voice Agent rodando na porta \${PORT}\`);
+});`,
+            ".env.example": `# Copie este arquivo para .env e preencha sua chave privada do Fish Audio
+# NUNCA envie o arquivo .env para o Git!
+FISH_API_KEY=coloque_sua_chave_fish_audio_aqui
+PORT=3001`,
+            ".gitignore": `# Proteção obrigatória de credenciais e dependências
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.DS_Store`,
+            "package.json": `{
+  "name": "radioplugin-fish-voice-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}`
+        };
+
+        function initFishVoiceAgent() {
+            const savedKey = localStorage.getItem(FISH_STORAGE_KEY) || "";
+            const savedVoiceId = localStorage.getItem(FISH_VOICE_ID_KEY) || "";
+            const keyInput = document.getElementById("fish-api-key-input");
+            const voiceInput = document.getElementById("fish-voice-id-input");
+
+            if (keyInput) keyInput.value = savedKey;
+            if (voiceInput) voiceInput.value = savedVoiceId;
+            updateFishStatusIndicators(Boolean(savedKey));
+
+            // Inicializa Web Speech Recognition (pt-BR) se disponível no navegador
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRec) {
+                speechRecognition = new SpeechRec();
+                speechRecognition.lang = "pt-BR";
+                speechRecognition.interimResults = false;
+                speechRecognition.maxAlternatives = 1;
+
+                speechRecognition.onstart = () => {
+                    isRecognizing = true;
+                    const btn = document.getElementById("fish-mic-btn");
+                    btn.classList.add("animate-pulse", "ring-4", "ring-neon-500/40");
+                };
+
+                speechRecognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    if (transcript) {
+                        sendVoicePrompt(transcript);
+                    }
+                };
+
+                speechRecognition.onerror = () => {
+                    isRecognizing = false;
+                    const btn = document.getElementById("fish-mic-btn");
+                    btn.classList.remove("animate-pulse", "ring-4", "ring-neon-500/40");
+                    showToast("Não consegui captar o áudio do microfone. Você também pode digitar!");
+                };
+
+                speechRecognition.onend = () => {
+                    isRecognizing = false;
+                    const btn = document.getElementById("fish-mic-btn");
+                    btn.classList.remove("animate-pulse", "ring-4", "ring-neon-500/40");
+                };
+            }
+        }
+
+        function updateFishStatusIndicators(hasKey) {
+            const pill = document.getElementById("fish-key-status-pill");
+            const badge = document.getElementById("fish-engine-badge");
+            if (hasKey) {
+                if (pill) {
+                    pill.textContent = "Fish API Ativa";
+                    pill.className = "px-2 py-0.5 rounded bg-neon-500/20 text-neon-500 font-bold";
+                }
+                if (badge) badge.textContent = "Fish Audio API Conectada • pt-BR";
+            } else {
+                if (pill) {
+                    pill.textContent = "Modo Fallback";
+                    pill.className = "px-2 py-0.5 rounded bg-dark-800 text-gray-400";
+                }
+                if (badge) badge.textContent = "Voz Navegador pt-BR (Configure API)";
+            }
+        }
+
+        function toggleVoiceWidget(forceState) {
+            const launcher = document.getElementById("fish-voice-launcher");
+            const panel = document.getElementById("fish-voice-panel");
+            const shouldOpen = typeof forceState === "boolean" ? forceState : panel.classList.contains("hidden");
+
+            if (shouldOpen) {
+                launcher.classList.add("hidden");
+                panel.classList.remove("hidden");
+                lucide.createIcons();
+            } else {
+                panel.classList.add("hidden");
+                launcher.classList.remove("hidden");
+            }
+        }
+
+        function toggleFishSettings() {
+            const box = document.getElementById("fish-settings-box");
+            box.classList.toggle("hidden");
+        }
+
+        function toggleFishKeyVisibility() {
+            const input = document.getElementById("fish-api-key-input");
+            const icon = document.getElementById("fish-key-eye-icon");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.setAttribute("data-lucide", "eye-off");
+            } else {
+                input.type = "password";
+                icon.setAttribute("data-lucide", "eye");
+            }
+            lucide.createIcons();
+        }
+
+        function saveFishSettings() {
+            const keyVal = document.getElementById("fish-api-key-input").value.trim();
+            const voiceVal = document.getElementById("fish-voice-id-input").value.trim();
+            if (keyVal) {
+                localStorage.setItem(FISH_STORAGE_KEY, keyVal);
+            } else {
+                localStorage.removeItem(FISH_STORAGE_KEY);
+            }
+            if (voiceVal) {
+                localStorage.setItem(FISH_VOICE_ID_KEY, voiceVal);
+            } else {
+                localStorage.removeItem(FISH_VOICE_ID_KEY);
+            }
+            updateFishStatusIndicators(Boolean(keyVal));
+            document.getElementById("fish-settings-box").classList.add("hidden");
+            showToast(keyVal ? "FISH_API_KEY salva localmente no navegador!" : "Configuração salva em modo fallback.");
+        }
+
+        function clearFishSettings() {
+            localStorage.removeItem(FISH_STORAGE_KEY);
+            localStorage.removeItem(FISH_VOICE_ID_KEY);
+            document.getElementById("fish-api-key-input").value = "";
+            document.getElementById("fish-voice-id-input").value = "";
+            updateFishStatusIndicators(false);
+            showToast("Chave removida do armazenamento local.");
+        }
+
+        function toggleVoiceRecognition() {
+            if (!speechRecognition) {
+                showToast("Seu navegador não suporta reconhecimento de voz. Digite sua pergunta abaixo!");
+                return;
+            }
+            if (isRecognizing) {
+                speechRecognition.stop();
+            } else {
+                try {
+                    speechRecognition.start();
+                } catch (e) {
+                    showToast("Microfone já está ativo.");
+                }
+            }
+        }
+
+        function handleFishTextSubmit() {
+            const input = document.getElementById("fish-text-input");
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = "";
+            sendVoicePrompt(text);
+        }
+
+        function appendFishChatBubble(sender, text) {
+            const container = document.getElementById("fish-chat-messages");
+            const div = document.createElement("div");
+            if (sender === "user") {
+                div.className = "ml-8 bg-neon-500/15 border border-neon-500/40 rounded-xl p-3 text-white text-right";
+                div.textContent = text;
+            } else {
+                div.className = "mr-4 bg-dark-800 border border-dark-700 rounded-xl p-3 text-gray-200 leading-relaxed";
+                div.innerHTML = `<span class="text-neon-500 font-bold block mb-1">Locutor IA</span>${text}`;
+            }
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateRadioConsultantReply(userText) {
+            const q = userText.toLowerCase();
+            if (q.includes("player") || q.includes("html5") || q.includes("topo") || q.includes("rodapé")) {
+                return "Recomendo o Player HTML5 Topo/Rodapé Fixo Pro por R$ 79,90! Ele toca continuamente sem cortar o áudio quando o ouvinte navega no site, puxa a capa do álbum automaticamente e já suporta SSL e Shoutcast/Icecast.";
+            }
+            if (q.includes("pedido") || q.includes("whatsapp") || q.includes("alô") || q.includes("alo")) {
+                return "Para engajar seus ouvintes, temos o Sistema de Pedidos Musicais com WhatsApp por R$ 69,90. Ele envia o pedido direto para o painel do locutor no estúdio e também formatado para o WhatsApp da sua rádio.";
+            }
+            if (q.includes("combo") || q.includes("desconto") || q.includes("pacote") || q.includes("completo")) {
+                return "Nossos Combos completos reúnem Player HTML5, Pedidos Musicais e Grade de Programação com desconto especial, além de mais 10% OFF pagando no PIX direto pelo carrinho!";
+            }
+            if (q.includes("aac") || q.includes("128") || q.includes("autodj") || q.includes("streaming") || q.includes("transmissão")) {
+                return "Todos os nossos plugins são otimizados para transmissões 128 kbps AAC+ e MP3, compatíveis com AutoDJ, Transmissão Digital, Shoutcast, Icecast e Zeno.fm sem bloqueio de HTTPS.";
+            }
+            if (q.includes("programação") || q.includes("no ar") || q.includes("locutor") || q.includes("grade")) {
+                return "O plugin Grade de Programação Dinâmica 'No Ar' custa R$ 59,90 e troca automaticamente a foto do locutor e o nome do programa conforme o horário de Brasília.";
+            }
+            return "Temos players HTML5 contínuos, sistema de pedidos musicais com WhatsApp, grade de programação 'No Ar' e Top 10 mais pedidas com licença vitalícia. Qual recurso você quer colocar primeiro na sua Web Rádio?";
+        }
+
+        async function sendVoicePrompt(userText) {
+            appendFishChatBubble("user", userText);
+            const replyText = generateRadioConsultantReply(userText);
+            appendFishChatBubble("agent", replyText);
+            await speakWithFishOrFallback(replyText);
+        }
+
+        async function speakWithFishOrFallback(text) {
+            const apiKey = localStorage.getItem(FISH_STORAGE_KEY) || "";
+            const referenceId = localStorage.getItem(FISH_VOICE_ID_KEY) || "";
+            const audioEl = document.getElementById("fish-tts-audio");
+
+            // 1. Tenta síntese de voz real via Fish Audio API quando FISH_API_KEY está configurada
+            if (apiKey) {
+                try {
+                    const payload = {
+                        text: text,
+                        format: "mp3",
+                        latency: "balanced"
+                    };
+                    if (referenceId) payload.reference_id = referenceId;
+
+                    const response = await fetch("https://api.fish.audio/v1/tts", {
+                        method: "POST",
+                        headers: {
+                            "Authorization": `Bearer ${apiKey}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const blobUrl = URL.createObjectURL(blob);
+                        audioEl.src = blobUrl;
+                        await audioEl.play();
+                        return;
+                    }
+                } catch (err) {
+                    console.warn("Fallback para voz do navegador (CORS ou chave inválida):", err);
+                }
+            }
+
+            // 2. Fallback automático para Web Speech API (pt-BR) do navegador
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = "pt-BR";
+                utterance.rate = 1.05;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Modal de Exportação do Backend Seguro (.env + Node.js)
+        function openBackendExportModal() {
+            const modal = document.getElementById("backend-export-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            selectBackendFile(activeBackendTab);
+            lucide.createIcons();
+        }
+
+        function closeBackendExportModal() {
+            const modal = document.getElementById("backend-export-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function selectBackendFile(fileName) {
+            activeBackendTab = fileName;
+            document.getElementById("backend-code-preview").textContent = backendFilesMap[fileName] || "";
+
+            const tabs = {
+                "server.js": "tab-server",
+                ".env.example": "tab-env",
+                ".gitignore": "tab-git",
+                "package.json": "tab-pkg"
+            };
+            Object.entries(tabs).forEach(([name, btnId]) => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                if (name === fileName) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-neon-500 text-dark-950 font-bold";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-dark-700 text-gray-300 font-bold";
+                }
+            });
+        }
+
+        function copyCurrentBackendFile() {
+            const content = backendFilesMap[activeBackendTab] || "";
+            const temp = document.createElement("textarea");
+            temp.value = content;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast(`Arquivo ${activeBackendTab} copiado!`);
+        }
+
+        function downloadAllBackendFiles() {
+            Object.entries(backendFilesMap).forEach(([filename, content], index) => {
+                setTimeout(() => {
+                    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, index * 200);
+            });
+            showToast("Arquivos do backend (.env.example, .gitignore, server.js, package.json) baixados!");
+        }
+
+        // Inicialização
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            initRealRadioPlayer();
+            initFishVoiceAgent();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
