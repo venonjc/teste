@@ -1,115 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voice Clone Studio</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Clone Studio VENON</title>
 <style>
-:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d42;--text:#f4f6ff;--muted:#929bb2;--purple:#8b5cf6;--blue:#38bdf8;--green:#34d399}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#21143e 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#10283c 0,transparent 30%),var(--bg);color:var(--text);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5%;backdrop-filter:blur(12px);position:sticky;top:0;background:#090b12cc;z-index:2}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:20px;box-shadow:0 0 28px #8b5cf655}
-.status{font-size:12px;color:var(--green);border:1px solid #34d39955;background:#34d39912;padding:8px 12px;border-radius:30px}
-main{max-width:1120px;margin:42px auto;padding:0 22px}.hero{margin-bottom:30px}.eyebrow{color:#b7a0ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,46px);margin:10px 0 8px;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0;line-height:1.6}
-.tabs{display:flex;gap:8px;margin:28px 0 18px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#111522;color:var(--muted);padding:11px 16px;border-radius:11px;cursor:pointer;font-weight:650}.tab.active{background:#8b5cf622;border-color:#8b5cf6;color:#d8caff}
-.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:linear-gradient(145deg,#151a29ee,#101421ee);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0003}.card h2{font-size:18px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 20px}
-label{display:block;font-size:13px;font-weight:700;margin:16px 0 8px;color:#dfe4f5}input[type=text],textarea,select{width:100%;background:#0b0f1a;border:1px solid #2a334a;color:var(--text);padding:13px 14px;border-radius:11px;outline:none;font:inherit}input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}textarea{min-height:145px;resize:vertical;line-height:1.5}
-.drop{border:1px dashed #59617b;background:#0c1120;border-radius:14px;padding:25px 16px;text-align:center;cursor:pointer;transition:.2s}.drop:hover{border-color:var(--purple);background:#8b5cf60d}.drop strong{display:block;margin:8px 0 5px}.drop small{color:var(--muted)}.drop input{display:none}
-.btn{border:0;border-radius:11px;padding:13px 17px;background:linear-gradient(100deg,var(--purple),#5275ed);color:white;font-weight:800;cursor:pointer;width:100%;margin-top:17px;box-shadow:0 8px 25px #6554d833}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#20283b;box-shadow:none;border:1px solid var(--line)}
-.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}.result{display:none;margin-top:16px;padding:13px;border:1px solid #34d39955;background:#34d39910;border-radius:11px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.voice-list{display:grid;gap:10px}.voice{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0d1220;border:1px solid var(--line);padding:12px;border-radius:12px}.voice b{font-size:13px}.voice small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.voice button{background:#222a40;color:#ddd;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
-.audio-wrap{margin-top:18px;padding:15px;background:#0b1020;border:1px solid var(--line);border-radius:13px;display:none}audio{width:100%;margin-top:8px}
-.notice{margin-top:22px;padding:15px 17px;border-radius:13px;background:#f59e0b12;border:1px solid #f59e0b44;color:#f7d79a;font-size:12px;line-height:1.6}.notice b{color:#ffe4ae}
-footer{text-align:center;color:#68728b;font-size:12px;padding:30px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}header{padding:0 18px}main{margin-top:28px}}
-</style>
-</head>
+:root{--bg:#090b12;--panel:#121827;--panel2:#0c1220;--line:#28334a;--txt:#f4f6ff;--muted:#9aa5bb;--purple:#8b5cf6;--blue:#38bdf8;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#261541 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#102b40 0,transparent 32%),var(--bg);color:var(--txt);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1100px)/2));background:#090b12d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:21px}.pill{font-size:11px;color:var(--green);border:1px solid #34d39955;background:#34d39912;padding:7px 10px;border-radius:30px}
+main{max-width:1100px;margin:40px auto;padding:0 20px}.eyebrow{font-size:11px;color:#bba7ff;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.5px;margin:9px 0}.hero p{color:var(--muted);line-height:1.6;margin:0;max-width:700px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}.tab{border:1px solid var(--line);background:#121827;color:var(--muted);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700}.tab.active{background:#8b5cf622;border-color:var(--purple);color:#e2d8ff}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.card{background:linear-gradient(145deg,#151c2cee,#101522ee);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 18px 50px #0003}.card h2{font-size:18px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:15px 0 8px}input[type=text],textarea,select{width:100%;border:1px solid #303b54;background:#0a101d;color:var(--txt);padding:13px;border-radius:10px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical;line-height:1.55}input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}
+.drop{display:block;text-align:center;border:1px dashed #65708b;background:#0b1120;padding:23px;border-radius:13px;cursor:pointer}.drop:hover{border-color:var(--purple)}.drop input{display:none}.drop strong{display:block;margin:8px}.drop small{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:13px 16px;background:linear-gradient(100deg,var(--purple),#5275ed);color:white;font-weight:800;cursor:pointer;width:100%;margin-top:15px}.btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#202a40;border:1px solid var(--line);box-shadow:none}.btn.small{width:auto;margin:0;padding:9px 12px;font-size:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}.alert{margin-top:16px;border:1px solid #f59e0b55;background:#f59e0b10;color:#f6d9a0;padding:13px;border-radius:11px;font-size:12px;line-height:1.6}.success{border-color:#34d39966;background:#34d39912;color:#a7f3d0}.result{display:none;margin-top:14px;border:1px solid var(--line);background:#0a101d;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.voice-list{display:grid;gap:9px}.voice{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#0b1120;border-radius:11px;padding:12px}.voice b{font-size:13px}.voice small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.voice button{border:1px solid var(--line);background:#202a40;color:white;border-radius:8px;padding:8px 10px;cursor:pointer}
+.demoTag{font-size:10px;color:#c4b5fd;background:#8b5cf622;padding:4px 7px;border-radius:20px;margin-left:5px}.audioPanel{background:#0b1120;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:15px}
+footer{text-align:center;color:#6f7a91;font-size:11px;padding:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:0 17px}main{margin-top:28px}.card{padding:18px}}
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">♫</div> Voice Clone <span style="color:#a78bfa">Studio</span></div><div class="status">● Interface pronta</div></header>
+<header><div class="brand"><div class="logo">♫</div>VOICE CLONE <span style="color:#a78bfa">STUDIO</span></div><span class="pill">● MODO DE TESTE DISPONÍVEL</span></header>
 <main>
- <section class="hero"><div class="eyebrow">AI Voice Lab</div><h1>Dê voz às suas ideias.</h1><p>Crie uma voz personalizada a partir de uma gravação e gere narrações a partir de texto usando Fish Audio.</p></section>
- <div class="tabs"><button class="tab active" data-tab="clone">＋ Clonar voz</button><button class="tab" data-tab="speak">♫ Gerar áudio</button><button class="tab" data-tab="library">▤ Minhas vozes</button></div>
- <section id="clone" class="layout">
-  <div class="card"><h2>Clonar uma voz</h2><p class="sub">Envie uma gravação limpa da voz que você tem autorização para utilizar.</p>
-   <label for="voiceName">Nome da voz</label><input id="voiceName" type="text" placeholder="Ex.: Minha voz profissional">
-   <label>Arquivo de áudio</label><label class="drop" for="audioFile"><div style="font-size:28px">☁</div><strong id="fileLabel">Clique para selecionar um áudio</strong><small>WAV, MP3 ou outro formato aceito pela Fish Audio</small><input id="audioFile" type="file" accept="audio/*"></label>
-   <button class="btn" id="cloneBtn">Criar voz</button><div class="result" id="cloneResult"></div>
-   <p class="hint">A criação usa o modo rápido (train_mode=fast) e mantém a voz como privada.</p>
-  </div>
-  <div class="card"><h2>Antes de começar</h2><p class="sub">Para obter um resultado melhor:</p>
-   <div style="display:grid;gap:14px;color:#c6cde0;font-size:13px;line-height:1.55">
-    <div>🎙️ <b>Áudio limpo</b><br><span style="color:var(--muted)">Evite música de fundo, eco e ruídos.</span></div>
-    <div>🗣️ <b>Uma pessoa falando</b><br><span style="color:var(--muted)">Use uma gravação com apenas uma voz.</span></div>
-    <div>⏱️ <b>Fala natural</b><br><span style="color:var(--muted)">Prefira uma amostra clara, sem cortes bruscos.</span></div>
-    <div>🔐 <b>Permissão</b><br><span style="color:var(--muted)">Use sua própria voz ou tenha autorização explícita da pessoa.</span></div>
-   </div>
-   <div class="notice"><b>Configuração necessária:</b> este HTML é a interface. Para proteger sua chave da Fish Audio, as chamadas são feitas por um backend seu nos endereços <code>/api/voices</code> e <code>/api/tts</code>. Não coloque sua API key neste arquivo.</div>
-  </div>
- </section>
- <section id="speak" class="layout" style="display:none">
-  <div class="card"><h2>Transformar texto em áudio</h2><p class="sub">Escolha uma voz cadastrada, escreva seu texto e gere o MP3.</p>
-   <label for="voiceSelect">Voz</label><select id="voiceSelect"><option value="">Selecione uma voz</option></select>
-   <label for="speechText">Texto para narrar</label><textarea id="speechText" placeholder="Digite aqui o texto que deseja transformar em voz..."></textarea>
-   <button class="btn" id="speakBtn">✦ Gerar áudio</button><div class="result" id="speakResult"></div>
-   <div class="audio-wrap" id="audioWrap"><b>Seu áudio está pronto</b><audio id="audioPlayer" controls></audio><a id="downloadLink" class="btn secondary" style="display:block;text-align:center;text-decoration:none" download="voz-gerada.mp3">Baixar MP3</a></div>
-  </div>
-  <div class="card"><h2>Como funciona</h2><p class="sub">A geração utiliza o modelo s3-pro da Fish Audio.</p><div style="color:#c6cde0;font-size:13px;line-height:1.8">1. Selecione uma voz clonada.<br>2. Digite o texto da narração.<br>3. Clique em gerar áudio.<br>4. Ouça e baixe o arquivo MP3.</div><div class="notice">A qualidade e o tempo de geração dependem da amostra de voz, do texto e da disponibilidade da API.</div></div>
- </section>
- <section id="library" style="display:none">
-  <div class="card"><h2>Biblioteca de vozes</h2><p class="sub">As vozes criadas neste navegador ficam listadas aqui para seleção rápida.</p><div class="voice-list" id="voiceList"><span class="hint">Nenhuma voz cadastrada ainda.</span></div></div>
- </section>
-</main>
-<footer>Voice Clone Studio · Interface demonstrativa para integração com Fish Audio</footer>
+<section class="hero"><div class="eyebrow">AI VOICE LAB</div><h1>Dê voz às suas ideias.</h1><p>Teste vozes do próprio navegador agora. Quando o backend Fish Audio estiver configurado, você também poderá cadastrar vozes clonadas e gerar arquivos MP3.</p></section>
+<nav class="tabs"><button class="tab active" data-page="test">🎧 Testar vozes</button><button class="tab" data-page="clone">＋ Clonar minha voz</button><button class="tab" data-page="library">▤ Biblioteca</button></nav>
+
+<section id="test" class="grid">
+ <div class="card"><h2>Gerador de voz de teste <span class="demoTag">SEM API KEY</span></h2><p class="sub">Estas são vozes de demonstração fornecidas pelo navegador/sistema operacional. Selecione uma, digite um texto e clique em ouvir.</p>
+  <label for="demoVoice">Voz de VENON</label><select id="demoVoice"><option value="female">Feminina · suave</option><option value="male">Masculina · grave</option><option value="natural">Natural · padrão</option></select>
+  <label for="demoText">Texto para falar</label><textarea id="demoText">Olá! Você está ouvindo uma demonstração do Voice Clone Studio. Aqui você poderá testar narrações para sua rádio.</textarea>
+  <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="playDemo" style="flex:1">▶ Ouvir voz de teste</button><button class="btn alt" id="stopDemo" style="width:auto">■ Parar</button></div>
+  <div class="result" id="demoResult" style="display:block">Pronto para reproduzir. A disponibilidade e os nomes das vozes dependem do navegador e do Windows.</div>
+ </div>
+ <div class="card"><h2>Vozes disponíveis no seu navegador</h2><p class="sub">O navegador fornece as vozes instaladas no dispositivo. A lista pode variar de um computador para outro.</p><div id="systemVoices" class="voice-list"><span class="note">Carregando vozes do sistema...</span></div><div class="alert">⚠️ Vozes de teste não são clones da Fish Audio e não são exportadas como MP3 por este modo. Para gerar MP3 e clonar de verdade, é necessário conectar um servidor com sua chave Fish Audio.</div></div>
+</section>
+
+<section id="clone" class="grid" style="display:none">
+ <div class="card"><h2>Clonar uma voz</h2><p class="sub">Envie uma gravação autorizada. O servidor precisa estar configurado para conversar com a Fish Audio.</p>
+  <label for="voiceName">Nome da voz</label><input id="voiceName" type="text" placeholder="Ex.: Locutor Buteco Premium">
+  <label for="audioFile">Áudio de referência</label><label class="drop" for="audioFile"><div style="font-size:26px">☁</div><strong id="fileLabel">Clique para escolher um áudio</strong><small>WAV, MP3 ou formato aceito pela API</small><input id="audioFile" type="file" accept="audio/*"></label>
+  <button class="btn" id="cloneBtn">Criar voz na Fish Audio</button><div class="result" id="cloneResult"></div>
+  <div class="alert">Este botão envia o áudio para <code>/api/voices</code> no seu servidor. Abrir este HTML diretamente no computador não cria um servidor. Sem o backend, a clonagem real não funciona.</div>
+ </div>
+ <div class="card"><h2>O que falta para ativar a clonagem?</h2><p class="sub">A API Fish Audio exige uma chave secreta, que não deve ficar dentro do HTML.</p><ol style="color:#c5cde0;font-size:13px;line-height:1.9;padding-left:20px"><li>Um backend (Node.js ou Python) hospedado.</li><li>Sua chave Fish Audio configurada como variável secreta.</li><li>O backend encaminha o áudio para <code>POST /model</code>.</li><li>O ID retornado é usado em <code>POST /v1/tts</code>.</li></ol><button class="btn alt" id="goTest">Experimentar as vozes de teste</button></div>
+</section>
+
+<section id="library" style="display:none">
+ <div class="card"><h2>Minhas vozes</h2><p class="sub">Vozes que você cadastrar com o backend serão exibidas aqui quando a integração estiver ativa. Você também pode usar as vozes de teste na primeira aba.</p><div id="voiceList" class="voice-list"><span class="note">Nenhuma voz clonada cadastrada.</span></div></div>
+</section>
+</main><footer>Voice Clone Studio · Demonstração local + integração Fish Audio preparada</footer>
 <script>
 const $=id=>document.getElementById(id);
-let voices=JSON.parse(localStorage.getItem('voiceCloneVoices')||'[]');
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
- ['clone','speak','library'].forEach(id=>$(id).style.display=id===btn.dataset.tab?(id==='library'?'block':'grid'):'none');
-}));
-$('audioFile').addEventListener('change',e=>{$('fileLabel').textContent=e.target.files[0]?.name||'Clique para selecionar um áudio'});
-function refreshVoices(){
- $('voiceList').innerHTML='';
- $('voiceSelect').innerHTML='<option value="">Selecione uma voz</option>';
- if(!voices.length){$('voiceList').innerHTML='<span class="hint">Nenhuma voz cadastrada ainda.</span>';return}
- voices.forEach((v,i)=>{
-  const opt=document.createElement('option');opt.value=v.id;opt.textContent=v.name;$('voiceSelect').appendChild(opt);
-  const item=document.createElement('div');item.className='voice';
-  const info=document.createElement('div');const name=document.createElement('b');name.textContent=v.name;const id=document.createElement('small');id.textContent='ID: '+v.id;info.append(name,id);
-  const del=document.createElement('button');del.textContent='Remover';del.onclick=()=>{voices.splice(i,1);saveVoices()};
-  item.append(info,del);$('voiceList').appendChild(item);
- });
+let systemVoices=[];
+function loadSystemVoices(){
+ systemVoices=window.speechSynthesis? speechSynthesis.getVoices():[];
+ const box=$('systemVoices');box.innerHTML='';
+ if(!systemVoices.length){box.innerHTML='<span class="note">Nenhuma voz foi disponibilizada ainda. No Chrome/Edge, aguarde alguns segundos ou verifique as vozes instaladas no Windows.</span>';return}
+ const pt=systemVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
+ const list=pt.length?pt:systemVoices;
+ list.slice(0,12).forEach(v=>{const el=document.createElement('div');el.className='voice';const info=document.createElement('div');const b=document.createElement('b');b.textContent=v.name;const sm=document.createElement('small');sm.textContent=v.lang+(v.default?' · padrão':'');info.append(b,sm);const bt=document.createElement('button');bt.textContent='Ouvir';bt.onclick=()=>speakSample(v);el.append(info,bt);box.append(el)});
 }
-function saveVoices(){localStorage.setItem('voiceCloneVoices',JSON.stringify(voices));refreshVoices()}
-async function readError(res){try{const j=await res.json();return j.detail||j.message||JSON.stringify(j)}catch{return await res.text()}}
-$('cloneBtn').addEventListener('click',async()=>{
- const file=$('audioFile').files[0],name=$('voiceName').value.trim(),btn=$('cloneBtn'),out=$('cloneResult');
- if(!name||!file){alert('Informe o nome e selecione um arquivo de áudio.');return}
- const form=new FormData();form.append('title',name);form.append('voices',file);
- btn.disabled=true;btn.textContent='Criando voz...';out.style.display='block';out.textContent='Enviando áudio para o servidor...';
- try{
-  const res=await fetch('/api/voices',{method:'POST',body:form});
-  if(!res.ok)throw new Error(await readError(res));
-  const data=await res.json();const id=data._id||data.id;
-  if(!id)throw new Error('A resposta do servidor não trouxe o campo _id.');
-  voices.push({name,id});saveVoices();out.textContent='Voz criada com sucesso! ID: '+id;
-  $('voiceName').value='';$('audioFile').value='';$('fileLabel').textContent='Clique para selecionar um áudio';
- }catch(err){out.textContent='Não foi possível criar a voz: '+err.message+'. Verifique se o backend está instalado e configurado.'}
- finally{btn.disabled=false;btn.textContent='Criar voz'}
-});
-$('speakBtn').addEventListener('click',async()=>{
- const id=$('voiceSelect').value,text=$('speechText').value.trim(),btn=$('speakBtn'),out=$('speakResult');
- if(!id||!text){alert('Selecione uma voz e digite o texto.');return}
- btn.disabled=true;btn.textContent='Gerando áudio...';out.style.display='block';out.textContent='Aguarde enquanto o áudio é gerado...';$('audioWrap').style.display='none';
- try{
-  const res=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,reference_id:id})});
-  if(!res.ok)throw new Error(await readError(res));
-  const blob=await res.blob(),url=URL.createObjectURL(blob);
-  $('audioPlayer').src=url;$('downloadLink').href=url;$('audioWrap').style.display='block';out.textContent='Áudio gerado com sucesso!';
- }catch(err){out.textContent='Não foi possível gerar o áudio: '+err.message+'. Verifique o backend e a configuração da Fish Audio.'}
- finally{btn.disabled=false;btn.textContent='✦ Gerar áudio'}
-});
-refreshVoices();
-</script>
-</body>
-</html>
+function chooseVoice(kind){
+ const pt=systemVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
+ const list=pt.length?pt:systemVoices;
+ if(!list.length)return null;
+ if(kind==='female'){return list.find(v=>/female|woman|maria|luciana|francisca|female/i.test(v.name))||list[0]}
+ if(kind==='male'){return [...list].reverse().find(v=>/male|man|daniel|antonio|ricardo|mascul/i.test(v.name))||list[list.length-1]}
+ return list.find(v=>v.default)||list[0];
+}
+function speakSample(voice){
+ if(!window.speechSynthesis){$('demoResult').textContent='Seu navegador não oferece síntese de voz. Tente Chrome ou Edge atualizado.';return}
+ speechSynthesis.cancel();const text=$('demoText').value.trim()||'Olá, esta é uma voz de demonstração.';
+ const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?.lang||'pt-BR';u.rate=1;u.pitch=1;u.onstart=()=>$('demoResult').textContent='Reproduzindo: '+(voice?.name||'voz padrão');u.onend=()=>$('demoResult').textContent='Reprodução concluída.';u.onerror=()=> $('demoResult').textContent='Não foi possível reproduzir. Tente outra voz.';speechSynthesis.speak(u);
+}
+$('playDemo').onclick=()=>{const v=chooseVoice($('demoVoice').value);speakSample(v)};
+$('stopDemo').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();$('demoResult').textContent='Reprodução interrompida.'};
+$('goTest').onclick=()=>document.querySelector('[data-page="test"]').click();
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['test','clone','library'].forEach(id=>$(id).style.display=id===b.dataset.page?(id==='library'?'block':'grid'):'none')});
+$('audioFile').onchange=e=>$('fileLabel').textContent=e.target.files[0]?.name||'Clique para escolher um áudio';
+$('cloneBtn').onclick=async()=>{
+ const file=$('audioFile').files[0],name=$('voiceName').value.trim(),out=$('cloneResult'),btn=$('cloneBtn');
+ if(!file||!name){alert('Preencha o nome e selecione um áudio.');return}
+ btn.disabled=true;btn.textContent='Enviando...';out.style.display='block';
+ try{const f=new FormData();f.append('title',name);f.append('voices',file);const r=await fetch('/api/voices',{method:'POST',body:f});if(!r.ok)throw new Error(await r.text());const data=await r.json();out.textContent='Voz criada! ID: '+(data._id||data.id||'ID não informado');}
+ catch(e){out.textContent='Backend Fish Audio não encontrado. Esta página está em modo de teste local. Para clonar de verdade, é necessário instalar e hospedar o backend com a chave API.'}
+ finally{btn.disabled=false;btn.textContent='Criar voz na Fish Audio'}
+};
+if(window.speechSynthesis){loadSystemVoices();speechSynthesis.onvoiceschanged=loadSystemVoices;setTimeout(loadSystemVoices,900)}
+</script></body></html>
