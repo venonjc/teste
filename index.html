@@ -1,91 +1,1207 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark scroll-smooth">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voice Clone Studio VENON</title>
-<style>
-:root{--bg:#090b12;--panel:#121827;--panel2:#0c1220;--line:#28334a;--txt:#f4f6ff;--muted:#9aa5bb;--purple:#8b5cf6;--blue:#38bdf8;--green:#34d399}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#261541 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#102b40 0,transparent 32%),var(--bg);color:var(--txt);font:15px Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{height:72px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1100px)/2));background:#090b12d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:11px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-size:21px}.pill{font-size:11px;color:var(--green);border:1px solid #34d39955;background:#34d39912;padding:7px 10px;border-radius:30px}
-main{max-width:1100px;margin:40px auto;padding:0 20px}.eyebrow{font-size:11px;color:#bba7ff;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.5px;margin:9px 0}.hero p{color:var(--muted);line-height:1.6;margin:0;max-width:700px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}.tab{border:1px solid var(--line);background:#121827;color:var(--muted);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700}.tab.active{background:#8b5cf622;border-color:var(--purple);color:#e2d8ff}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.card{background:linear-gradient(145deg,#151c2cee,#101522ee);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 18px 50px #0003}.card h2{font-size:18px;margin:0 0 7px}.sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}
-label{display:block;font-size:13px;font-weight:700;margin:15px 0 8px}input[type=text],textarea,select{width:100%;border:1px solid #303b54;background:#0a101d;color:var(--txt);padding:13px;border-radius:10px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical;line-height:1.55}input:focus,textarea:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}
-.drop{display:block;text-align:center;border:1px dashed #65708b;background:#0b1120;padding:23px;border-radius:13px;cursor:pointer}.drop:hover{border-color:var(--purple)}.drop input{display:none}.drop strong{display:block;margin:8px}.drop small{color:var(--muted)}
-.btn{border:0;border-radius:10px;padding:13px 16px;background:linear-gradient(100deg,var(--purple),#5275ed);color:white;font-weight:800;cursor:pointer;width:100%;margin-top:15px}.btn:disabled{opacity:.55;cursor:wait}.btn.alt{background:#202a40;border:1px solid var(--line);box-shadow:none}.btn.small{width:auto;margin:0;padding:9px 12px;font-size:12px}
-.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}.alert{margin-top:16px;border:1px solid #f59e0b55;background:#f59e0b10;color:#f6d9a0;padding:13px;border-radius:11px;font-size:12px;line-height:1.6}.success{border-color:#34d39966;background:#34d39912;color:#a7f3d0}.result{display:none;margin-top:14px;border:1px solid var(--line);background:#0a101d;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-.voice-list{display:grid;gap:9px}.voice{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#0b1120;border-radius:11px;padding:12px}.voice b{font-size:13px}.voice small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.voice button{border:1px solid var(--line);background:#202a40;color:white;border-radius:8px;padding:8px 10px;cursor:pointer}
-.demoTag{font-size:10px;color:#c4b5fd;background:#8b5cf622;padding:4px 7px;border-radius:20px;margin-left:5px}.audioPanel{background:#0b1120;border:1px solid var(--line);padding:14px;border-radius:12px;margin-top:15px}
-footer{text-align:center;color:#6f7a91;font-size:11px;padding:30px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:0 17px}main{margin-top:28px}.card{padding:18px}}
-</style></head>
-<body>
-<header><div class="brand"><div class="logo">♫</div>VOICE CLONE <span style="color:#a78bfa">STUDIO</span></div><span class="pill">● MODO DE TESTE DISPONÍVEL</span></header>
-<main>
-<section class="hero"><div class="eyebrow">AI VOICE LAB</div><h1>Dê voz às suas ideias.</h1><p>Teste vozes do próprio navegador agora. Quando o backend Fish Audio estiver configurado, você também poderá cadastrar vozes clonadas e gerar arquivos MP3.</p></section>
-<nav class="tabs"><button class="tab active" data-page="test">🎧 Testar vozes</button><button class="tab" data-page="clone">＋ Clonar minha voz</button><button class="tab" data-page="library">▤ Biblioteca</button></nav>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadioPlugin Pro | Plugins e Soluções para Web Rádio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-<section id="test" class="grid">
- <div class="card"><h2>Gerador de voz de teste <span class="demoTag">SEM API KEY</span></h2><p class="sub">Estas são vozes de demonstração fornecidas pelo navegador/sistema operacional. Selecione uma, digite um texto e clique em ouvir.</p>
-  <label for="demoVoice">Voz de VENON</label><select id="demoVoice"><option value="female">Feminina · suave</option><option value="male">Masculina · grave</option><option value="natural">Natural · padrão</option></select>
-  <label for="demoText">Texto para falar</label><textarea id="demoText">Olá! Você está ouvindo uma demonstração do Voice Clone Studio. Aqui você poderá testar narrações para sua rádio.</textarea>
-  <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="playDemo" style="flex:1">▶ Ouvir voz de teste</button><button class="btn alt" id="stopDemo" style="width:auto">■ Parar</button></div>
-  <div class="result" id="demoResult" style="display:block">Pronto para reproduzir. A disponibilidade e os nomes das vozes dependem do navegador e do Windows.</div>
- </div>
- <div class="card"><h2>Vozes disponíveis no seu navegador</h2><p class="sub">O navegador fornece as vozes instaladas no dispositivo. A lista pode variar de um computador para outro.</p><div id="systemVoices" class="voice-list"><span class="note">Carregando vozes do sistema...</span></div><div class="alert">⚠️ Vozes de teste não são clones da Fish Audio e não são exportadas como MP3 por este modo. Para gerar MP3 e clonar de verdade, é necessário conectar um servidor com sua chave Fish Audio.</div></div>
-</section>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#070707',
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                        },
+                        neon: {
+                            400: '#34d399',
+                            500: '#00e676',
+                            600: '#00c853',
+                            glow: 'rgba(0, 230, 118, 0.25)'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(0, 230, 118, 0.25)',
+                        'neon-strong': '0 0 30px rgba(0, 230, 118, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
 
-<section id="clone" class="grid" style="display:none">
- <div class="card"><h2>Clonar uma voz</h2><p class="sub">Envie uma gravação autorizada. O servidor precisa estar configurado para conversar com a Fish Audio.</p>
-  <label for="voiceName">Nome da voz</label><input id="voiceName" type="text" placeholder="Ex.: Locutor Buteco Premium">
-  <label for="audioFile">Áudio de referência</label><label class="drop" for="audioFile"><div style="font-size:26px">☁</div><strong id="fileLabel">Clique para escolher um áudio</strong><small>WAV, MP3 ou formato aceito pela API</small><input id="audioFile" type="file" accept="audio/*"></label>
-  <button class="btn" id="cloneBtn">Criar voz na Fish Audio</button><div class="result" id="cloneResult"></div>
-  <div class="alert">Este botão envia o áudio para <code>/api/voices</code> no seu servidor. Abrir este HTML diretamente no computador não cria um servidor. Sem o backend, a clonagem real não funciona.</div>
- </div>
- <div class="card"><h2>O que falta para ativar a clonagem?</h2><p class="sub">A API Fish Audio exige uma chave secreta, que não deve ficar dentro do HTML.</p><ol style="color:#c5cde0;font-size:13px;line-height:1.9;padding-left:20px"><li>Um backend (Node.js ou Python) hospedado.</li><li>Sua chave Fish Audio configurada como variável secreta.</li><li>O backend encaminha o áudio para <code>POST /model</code>.</li><li>O ID retornado é usado em <code>POST /v1/tts</code>.</li></ol><button class="btn alt" id="goTest">Experimentar as vozes de teste</button></div>
-</section>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
 
-<section id="library" style="display:none">
- <div class="card"><h2>Minhas vozes</h2><p class="sub">Vozes que você cadastrar com o backend serão exibidas aqui quando a integração estiver ativa. Você também pode usar as vozes de teste na primeira aba.</p><div id="voiceList" class="voice-list"><span class="note">Nenhuma voz clonada cadastrada.</span></div></div>
-</section>
-</main><footer>Voice Clone Studio · Demonstração local + integração Fish Audio preparada</footer>
-<script>
-const $=id=>document.getElementById(id);
-let systemVoices=[];
-function loadSystemVoices(){
- systemVoices=window.speechSynthesis? speechSynthesis.getVoices():[];
- const box=$('systemVoices');box.innerHTML='';
- if(!systemVoices.length){box.innerHTML='<span class="note">Nenhuma voz foi disponibilizada ainda. No Chrome/Edge, aguarde alguns segundos ou verifique as vozes instaladas no Windows.</span>';return}
- const pt=systemVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
- const list=pt.length?pt:systemVoices;
- list.slice(0,12).forEach(v=>{const el=document.createElement('div');el.className='voice';const info=document.createElement('div');const b=document.createElement('b');b.textContent=v.name;const sm=document.createElement('small');sm.textContent=v.lang+(v.default?' · padrão':'');info.append(b,sm);const bt=document.createElement('button');bt.textContent='Ouvir';bt.onclick=()=>speakSample(v);el.append(info,bt);box.append(el)});
-}
-function chooseVoice(kind){
- const pt=systemVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
- const list=pt.length?pt:systemVoices;
- if(!list.length)return null;
- if(kind==='female'){return list.find(v=>/female|woman|maria|luciana|francisca|female/i.test(v.name))||list[0]}
- if(kind==='male'){return [...list].reverse().find(v=>/male|man|daniel|antonio|ricardo|mascul/i.test(v.name))||list[list.length-1]}
- return list.find(v=>v.default)||list[0];
-}
-function speakSample(voice){
- if(!window.speechSynthesis){$('demoResult').textContent='Seu navegador não oferece síntese de voz. Tente Chrome ou Edge atualizado.';return}
- speechSynthesis.cancel();const text=$('demoText').value.trim()||'Olá, esta é uma voz de demonstração.';
- const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?.lang||'pt-BR';u.rate=1;u.pitch=1;u.onstart=()=>$('demoResult').textContent='Reproduzindo: '+(voice?.name||'voz padrão');u.onend=()=>$('demoResult').textContent='Reprodução concluída.';u.onerror=()=> $('demoResult').textContent='Não foi possível reproduzir. Tente outra voz.';speechSynthesis.speak(u);
-}
-$('playDemo').onclick=()=>{const v=chooseVoice($('demoVoice').value);speakSample(v)};
-$('stopDemo').onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();$('demoResult').textContent='Reprodução interrompida.'};
-$('goTest').onclick=()=>document.querySelector('[data-page="test"]').click();
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['test','clone','library'].forEach(id=>$(id).style.display=id===b.dataset.page?(id==='library'?'block':'grid'):'none')});
-$('audioFile').onchange=e=>$('fileLabel').textContent=e.target.files[0]?.name||'Clique para escolher um áudio';
-$('cloneBtn').onclick=async()=>{
- const file=$('audioFile').files[0],name=$('voiceName').value.trim(),out=$('cloneResult'),btn=$('cloneBtn');
- if(!file||!name){alert('Preencha o nome e selecione um áudio.');return}
- btn.disabled=true;btn.textContent='Enviando...';out.style.display='block';
- try{const f=new FormData();f.append('title',name);f.append('voices',file);const r=await fetch('/api/voices',{method:'POST',body:f});if(!r.ok)throw new Error(await r.text());const data=await r.json();out.textContent='Voz criada! ID: '+(data._id||data.id||'ID não informado');}
- catch(e){out.textContent='Backend Fish Audio não encontrado. Esta página está em modo de teste local. Para clonar de verdade, é necessário instalar e hospedar o backend com a chave API.'}
- finally{btn.disabled=false;btn.textContent='Criar voz na Fish Audio'}
-};
-if(window.speechSynthesis){loadSystemVoices();speechSynthesis.onvoiceschanged=loadSystemVoices;setTimeout(loadSystemVoices,900)}
-</script></body></html>
+        /* Animação de Barras de Áudio (Equalizador) */
+        @keyframes equalize {
+            0%, 100% { height: 15%; }
+            25% { height: 95%; }
+            50% { height: 45%; }
+            75% { height: 80%; }
+        }
+
+        .eq-bar {
+            animation: equalize 1.2s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(1) { animation-delay: 0.1s; animation-duration: 0.9s; }
+        .eq-bar:nth-child(2) { animation-delay: 0.3s; animation-duration: 1.3s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.5s; animation-duration: 0.8s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.2s; animation-duration: 1.1s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.4s; animation-duration: 1.4s; }
+        .eq-bar:nth-child(6) { animation-delay: 0.15s; animation-duration: 0.95s; }
+        .eq-bar:nth-child(7) { animation-delay: 0.35s; animation-duration: 1.25s; }
+        .eq-bar:nth-child(8) { animation-delay: 0.05s; animation-duration: 1.05s; }
+
+        /* Grade tecnológica sutil de fundo */
+        .bg-tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 230, 118, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 230, 118, 0.04) 1px, transparent 1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e676;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-500 selection:text-dark-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-dark-900/90 backdrop-blur-md border-b border-dark-600/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-500 to-emerald-700 flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+                        <i data-lucide="radio" class="w-6 h-6 text-dark-950 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">RadioPlugin<span class="text-neon-500">Pro</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-gray-400 -mt-1">Soluções Web Rádio</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-neon-500 transition-colors">Início</a>
+                    <a href="#catalogo" class="text-sm font-medium text-gray-300 hover:text-neon-500 transition-colors">Plugins</a>
+                    <a href="#catalogo" onclick="filterByCategory('Combos')" class="text-sm font-medium text-gray-300 hover:text-neon-500 transition-colors flex items-center gap-1.5">
+                        Combos <span class="px-1.5 py-0.5 text-[10px] font-bold bg-neon-500/20 text-neon-500 rounded-full">OFF</span>
+                    </a>
+                    <a href="#vantagens" class="text-sm font-medium text-gray-300 hover:text-neon-500 transition-colors">Como Funciona</a>
+                    <a href="#faq" class="text-sm font-medium text-gray-300 hover:text-neon-500 transition-colors">Dúvidas</a>
+                </nav>
+
+                <!-- Action Icons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Quick Search Scroll Button -->
+                    <button onclick="focusSearch()" aria-label="Buscar plugin" class="p-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-gray-300 hover:text-neon-500 border border-dark-600 transition-all">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Cart Drawer Trigger -->
+                    <button onclick="toggleCart()" aria-label="Abrir carrinho" class="relative p-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-gray-300 hover:text-neon-500 border border-dark-600 transition-all group">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-neon-500 text-dark-950 font-bold text-xs flex items-center justify-center shadow-neon transition-transform scale-0">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 text-gray-300 border border-dark-600">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-dark-600 px-4 pt-2 pb-5 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-neon-500">Início</a>
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-neon-500">Plugins</a>
+            <a href="#catalogo" onclick="filterByCategory('Combos'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-neon-500 hover:bg-dark-700">Combos Promocionais</a>
+            <a href="#vantagens" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-neon-500">Como Funciona</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-neon-500">Perguntas Frequentes</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden bg-tech-grid pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-dark-600/60">
+        <!-- Ambient Green Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neon-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon-500/10 border border-neon-500/30 text-neon-500 text-xs font-semibold tracking-wide mb-6">
+                        <span class="w-2 h-2 rounded-full bg-neon-500 animate-ping"></span>
+                        COMPATÍVEL COM SHOUTCAST, ICECAST & ZENO.FM
+                    </div>
+
+                    <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+                        Potencialize sua <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-500 to-emerald-300">Web Rádio</span> com Plugins Profissionais
+                    </h1>
+
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Players HTML5 modernos, sistemas de pedidos musicais integrados ao WhatsApp, grade de programação automática e widgets interativos prontos para instalar em qualquer site ou WordPress.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalogo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-bold text-base shadow-neon hover:shadow-neon-strong transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+                            Ver Catálogo de Plugins
+                        </a>
+                        <button onclick="openDemoModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-semibold text-base border border-dark-600 hover:border-neon-500/50 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-neon-500"></i>
+                            Testar Player Demo
+                        </button>
+                    </div>
+
+                    <!-- Mini Trust Metrics -->
+                    <div class="mt-10 pt-8 border-t border-dark-700 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-white">+1.400</p>
+                            <p class="text-xs text-gray-400">Rádios Ativas</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-neon-500">100%</p>
+                            <p class="text-xs text-gray-400">Responsivo & SSL</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-white">5 min</p>
+                            <p class="text-xs text-gray-400">Instalação Fácil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Audio Visualizer / Live Player Widget Preview -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-dark-800/90 backdrop-blur-xl border border-dark-600 rounded-2xl p-6 shadow-2xl">
+                        <!-- Top Live Badge -->
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> NO AR AGORA
+                                </span>
+                                <span class="text-xs text-gray-400 font-mono">128 kbps • AAC+</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-xs text-neon-500 bg-neon-500/10 px-2.5 py-1 rounded-full">
+                                <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
+                                <span id="live-listeners">348</span> ouvintes
+                            </div>
+                        </div>
+
+                        <!-- Simulated Album Cover & Track Info -->
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="relative w-20 h-20 rounded-xl bg-gradient-to-br from-dark-700 to-dark-900 border border-neon-500/40 flex items-center justify-center shrink-0 overflow-hidden">
+                                <i data-lucide="disc-3" id="hero-disc" class="w-10 h-10 text-neon-500 animate-spin" style="animation-duration: 6s;"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs uppercase tracking-wider text-neon-500 font-semibold mb-1">Programa Top Hits Brasil</p>
+                                <h3 class="text-white font-bold text-lg truncate">Synthwave Nights - Studio Mix</h3>
+                                <p class="text-gray-400 text-sm truncate">DJ Marcos Silva • Ao Vivo</p>
+                            </div>
+                        </div>
+
+                        <!-- Animated CSS Equalizer Bars -->
+                        <div class="bg-dark-900 rounded-xl p-4 border border-dark-700 mb-6">
+                            <div class="flex items-end justify-between h-14 gap-1.5 px-2" id="hero-equalizer">
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                                <div class="eq-bar w-full bg-gradient-to-t from-emerald-600 to-neon-500 rounded-t-sm"></div>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Player Controls -->
+                        <div class="flex items-center justify-between gap-4">
+                            <button onclick="toggleHeroAudio(this)" class="w-12 h-12 rounded-full bg-neon-500 hover:bg-neon-400 text-dark-950 flex items-center justify-center shadow-neon transition-transform active:scale-95">
+                                <i data-lucide="pause" id="hero-play-icon" class="w-5 h-5 fill-current"></i>
+                            </button>
+                            <div class="flex-1">
+                                <div class="flex justify-between text-xs text-gray-400 mb-1.5">
+                                    <span>Transmissão em Tempo Real</span>
+                                    <span class="text-neon-500 font-medium">Conectado</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-dark-700 rounded-full overflow-hidden">
+                                    <div class="w-full h-full bg-neon-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <button onclick="showToast('Link de pedido rápido simulado!')" class="px-3 py-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-xs font-medium text-gray-200 border border-dark-600 flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="message-square-plus" class="w-4 h-4 text-neon-500"></i>
+                                Pedir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalogo" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-neon-500 font-bold text-xs uppercase tracking-widest">Loja Oficial</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">Plugins & Ferramentas para sua Rádio</h2>
+            <p class="text-gray-400 text-sm sm:text-base">Escolha os módulos ideais para aumentar a audiência, engajar seus ouvintes e profissionalizar o site da sua emissora.</p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10 bg-dark-800 p-4 rounded-2xl border border-dark-600">
+            <!-- Category Pills -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full lg:w-72 shrink-0">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Buscar plugin (ex: Player, WhatsApp)..." 
+                    oninput="handleSearch(this.value)"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-sm text-white placeholder-gray-500 transition-colors"
+                >
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Cards rendered via JS -->
+        </div>
+
+        <!-- Empty State (when search has no match) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-dark-800/50 rounded-2xl border border-dark-700">
+            <i data-lucide="search-x" class="w-12 h-12 text-gray-500 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-white mb-1">Nenhum plugin encontrado</h3>
+            <p class="text-gray-400 text-sm mb-4">Tente buscar por outro termo ou limpe os filtros selecionados.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-neon-500 text-dark-950 font-bold text-sm hover:bg-neon-400 transition-colors">
+                Ver Todos os Plugins
+            </button>
+        </div>
+    </section>
+
+    <!-- ADVANTAGES / HOW IT WORKS -->
+    <section id="vantagens" class="py-16 sm:py-24 bg-dark-800/60 border-y border-dark-600/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-neon-500 font-bold text-xs uppercase tracking-widest">Por que escolher a RadioPlugin Pro?</span>
+                <h2 class="font-display font-extrabold text-3xl text-white mt-2">Tecnologia feita para Radiodifusão</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-dark-900 p-6 rounded-2xl border border-dark-600 hover:border-neon-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-500/10 text-neon-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="rocket" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Instalação em 5 Minutos</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Basta copiar e colar uma linha de código HTML ou instalar o plugin no seu WordPress, Wix ou site próprio.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-dark-900 p-6 rounded-2xl border border-dark-600 hover:border-neon-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-500/10 text-neon-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Multi-Streaming</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Total compatibilidade com Shoutcast v1/v2, Icecast, Zeno.fm, AzuraCast, VoxStream e BRLOGIC.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-dark-900 p-6 rounded-2xl border border-dark-600 hover:border-neon-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-500/10 text-neon-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="headset" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Suporte Especializado</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Nossa equipe técnica ajuda você a configurar o IP, porta e ponto de montagem da sua rádio sem dor de cabeça.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-dark-900 p-6 rounded-2xl border border-dark-600 hover:border-neon-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-neon-500/10 text-neon-500 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Licença Vitalícia</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Pague uma única vez pelo plugin escolhido e receba atualizações de segurança e compatibilidade gratuitamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-neon-500 font-bold text-xs uppercase tracking-widest">Tire suas dúvidas</span>
+            <h2 class="font-display font-extrabold text-3xl text-white mt-2">Perguntas Frequentes</h2>
+        </div>
+
+        <div class="space-y-4" id="faq-container">
+            <!-- FAQ Item 1 -->
+            <div class="bg-dark-800 border border-dark-600 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-neon-500 transition-colors">
+                    <span>Os plugins funcionam em sites WordPress e HTML comum?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neon-500 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-dark-700/60 pt-3">
+                    Sim! Todos os nossos plugins são entregues com um painel gerador de código simples (Embed/Script) que funciona perfeitamente em WordPress, Elementor, Wix, Blogger, Joomla ou qualquer página HTML/PHP.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-dark-800 border border-dark-600 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-neon-500 transition-colors">
+                    <span>Funciona com streaming SSL (HTTPS)?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neon-500 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-dark-700/60 pt-3">
+                    Com certeza. Nossos players e leitores de metadados possuem proxy SSL integrado, evitando bloqueios de "conteúdo misto" nos navegadores modernos como Chrome, Safari e Edge.
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-dark-800 border border-dark-600 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-neon-500 transition-colors">
+                    <span>Como recebo o plugin após a compra?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neon-500 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-dark-700/60 pt-3">
+                    Assim que o pagamento (PIX ou Cartão) é confirmado, você recebe automaticamente no seu e-mail e WhatsApp os arquivos completos, manual de instalação em vídeo e a chave de ativação vitalícia.
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="bg-dark-800 border border-dark-600 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-neon-500 transition-colors">
+                    <span>Vocês fazem a instalação para mim caso eu não saiba?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-neon-500 transition-transform duration-200 shrink-0"></i>
+                </button>
+                <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-dark-700/60 pt-3">
+                    Sim! Oferecemos suporte gratuito via WhatsApp para orientar você passo a passo, ou se preferir, nossa equipe técnica realiza a instalação gratuita no seu site em até 2 horas úteis.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark-950 border-t border-dark-600/80 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-dark-800">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-neon-500 flex items-center justify-center">
+                            <i data-lucide="radio" class="w-5 h-5 text-dark-950 stroke-[2.5]"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">RadioPlugin<span class="text-neon-500">Pro</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed mb-6">
+                        Desenvolvemos scripts, players e sistemas interativos de alta performance para Web Rádios, Rádios Comunitárias e Emissoras FM/AM em todo o Brasil.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-gray-500 uppercase font-semibold">Pagamento Seguro:</span>
+                        <span class="px-2.5 py-1 rounded bg-dark-800 border border-dark-700 text-xs text-neon-500 font-bold">PIX Instantâneo</span>
+                        <span class="px-2.5 py-1 rounded bg-dark-800 border border-dark-700 text-xs text-gray-300">Cartão até 12x</span>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-neon-500 transition-colors">Início</a></li>
+                        <li><a href="#catalogo" class="hover:text-neon-500 transition-colors">Catálogo de Plugins</a></li>
+                        <li><a href="#catalogo" onclick="filterByCategory('Combos')" class="hover:text-neon-500 transition-colors">Pacotes & Combos</a></li>
+                        <li><a href="#vantagens" class="hover:text-neon-500 transition-colors">Vantagens</a></li>
+                        <li><a href="#faq" class="hover:text-neon-500 transition-colors">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Atendimento</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-neon-500"></i>
+                            <span>(11) 99999-8888</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-neon-500"></i>
+                            <span>suporte@radiopluginpro.com.br</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-neon-500"></i>
+                            <span>Seg a Sáb • 08h às 20h</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 RadioPlugin Pro. Todos os direitos reservados.</p>
+                <p>Desenvolvido com tecnologia <span class="text-neon-500 font-semibold">Web Audio & HTML5</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/5511999998888?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20plugins%20para%20Web%20R%C3%A1dio." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-neon-500 hover:bg-neon-400 text-dark-950 flex items-center justify-center shadow-neon-strong hover:scale-110 transition-all group">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+        <span class="absolute right-16 bg-dark-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-dark-600 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Suporte Online
+        </span>
+    </a>
+
+    <!-- PRODUCT DETAILS MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-800 border border-dark-600 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-dark-700 sticky top-0 bg-dark-800 z-10">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-category" class="px-2.5 py-1 rounded-md bg-neon-500/15 text-neon-500 text-xs font-bold">Categoria</span>
+                    <span id="modal-badge" class="hidden px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-400 text-xs font-bold">Destaque</span>
+                </div>
+                <button onclick="closeProductModal()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                <div>
+                    <h3 id="modal-title" class="font-display font-extrabold text-2xl text-white mb-2">Nome do Plugin</h3>
+                    <p id="modal-description" class="text-gray-300 text-sm leading-relaxed">Descrição detalhada do produto.</p>
+                </div>
+
+                <!-- Interactive Simulated Widget Preview Box inside Modal -->
+                <div class="bg-dark-950 rounded-xl p-5 border border-neon-500/30">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neon-500 flex items-center gap-1.5">
+                            <i data-lucide="eye" class="w-4 h-4"></i> Pré-visualização Interativa
+                        </span>
+                        <span class="text-[11px] text-gray-500">Simulação em Tempo Real</span>
+                    </div>
+                    <div id="modal-preview-box" class="bg-dark-900 rounded-lg p-4 border border-dark-700">
+                        <!-- Dynamic preview injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Technical Specs -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3">O que está incluso:</h4>
+                    <ul id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-gray-300">
+                        <!-- Features injected by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-dark-700 bg-dark-900/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs text-gray-400 block">Valor Único (Licença Vitalícia)</span>
+                    <span id="modal-price" class="font-display font-black text-2xl text-neon-500">R$ 0,00</span>
+                </div>
+                <button id="modal-add-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-bold text-sm shadow-neon transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER (SIDEBAR) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-dark-900 border-l border-dark-600 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-dark-700 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-neon-500"></i>
+                <h3 class="font-display font-bold text-lg text-white">Seu Carrinho</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-lg bg-dark-800 hover:bg-dark-700 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected via JS -->
+        </div>
+
+        <!-- Checkout Section inside Drawer -->
+        <div id="cart-footer" class="p-6 border-t border-dark-700 bg-dark-800/80 space-y-4 hidden">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="flex justify-between text-neon-500 text-xs font-medium">
+                    <span>Desconto PIX (10% OFF)</span>
+                    <span id="cart-pix-discount">- R$ 0,00</span>
+                </div>
+                <div class="flex justify-between text-white font-bold text-lg pt-2 border-t border-dark-700">
+                    <span>Total no PIX</span>
+                    <span id="cart-total" class="text-neon-500">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- Quick Customer Data for Checkout -->
+            <div class="space-y-2.5 pt-2">
+                <input type="text" id="checkout-radio-name" placeholder="Nome da sua Web Rádio" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-sm text-white">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="selectPayment('PIX')" id="pay-pix-btn" class="py-2 px-3 rounded-xl border border-neon-500 bg-neon-500/15 text-neon-500 text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i> PIX (10% OFF)
+                    </button>
+                    <button type="button" onclick="selectPayment('Cartão')" id="pay-card-btn" class="py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-gray-400 text-xs font-bold flex items-center justify-center gap-1.5">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i> Cartão / Link
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="finalizeOrder()" class="w-full py-3.5 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-extrabold text-sm shadow-neon transition-all flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                Finalizar Pedido via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Catálogo de Produtos (Dados Realistas para Web Rádio)
+        const products = [
+            {
+                id: 1,
+                name: "Player HTML5 Topo/Rodapé Fixo Pro",
+                category: "Players HTML5",
+                price: 79.90,
+                badge: "Mais Vendido",
+                icon: "play-circle",
+                shortDesc: "Player contínuo que não interrompe a música quando o ouvinte navega pelas páginas do seu site.",
+                fullDesc: "O Player HTML5 Topo/Rodapé Fixo Pro exibe automaticamente o nome da música atual, capa do álbum (via API Last.fm/iTunes), botão de volume, equalizador animado e links diretos para aplicativos Android/iOS.",
+                features: [
+                    "Compatível com Shoutcast, Icecast e Zeno.fm",
+                    "Busca automática da capa do álbum",
+                    "Suporte total a HTTPS / SSL",
+                    "Cores 100% personalizáveis",
+                    "Botões de redes sociais integrados",
+                    "Responsivo para celulares e tablets"
+                ],
+                previewHTML: `
+                    <div class="flex items-center justify-between bg-dark-950 p-3 rounded-lg border border-neon-500/40">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-neon-500 text-dark-950 flex items-center justify-center font-bold">▶</div>
+                            <div>
+                                <p class="text-xs text-neon-500 font-bold">AO VIVO • STUDIO 1</p>
+                                <p class="text-sm text-white font-semibold">Coldplay - Viva La Vida (Radio Edit)</p>
+                            </div>
+                        </div>
+                        <span class="text-xs bg-dark-800 px-2.5 py-1 rounded text-gray-300">🔊 85%</span>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                name: "Sistema de Pedidos Musicais + WhatsApp",
+                category: "Pedidos Musicais",
+                price: 69.90,
+                badge: "Novo",
+                icon: "message-square-heart",
+                shortDesc: "Formulário inteligente para ouvintes pedirem músicas e enviarem alôs direto no painel do locutor e WhatsApp.",
+                fullDesc: "Aumente a participação dos ouvintes! O plugin permite escolher a música, digitar o nome, cidade e dedicatória, enviando instantaneamente para um painel web exclusivo do locutor e também formatado para o WhatsApp da rádio.",
+                features: [
+                    "Painel do Locutor em tempo real",
+                    "Envio direto para WhatsApp da Rádio",
+                    "Filtro anti-spam e palavras proibidas",
+                    "Histórico de pedidos atendidos",
+                    "Notificação sonora no estúdio",
+                    "Fácil incorporação via iframe/script"
+                ],
+                previewHTML: `
+                    <div class="space-y-2 text-xs">
+                        <div class="p-2.5 rounded bg-dark-800 border-l-2 border-neon-500">
+                            <span class="text-neon-500 font-bold">João Pedro (Goiânia/GO):</span>
+                            <p class="text-gray-300 mt-0.5">"Toca Gusttavo Lima - Balada aí pra galera do trabalho!"</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                name: "Grade de Programação Dinâmica ('No Ar')",
+                category: "Programação/No Ar",
+                price: 59.90,
+                badge: null,
+                icon: "calendar-clock",
+                shortDesc: "Exibe automaticamente a foto do locutor, nome do programa atual e os próximos horários da grade.",
+                fullDesc: "Sincronizado com o horário oficial de Brasília, este módulo troca sozinho o banner do programa que está no ar, mostrando a foto do locutor, horário de início/término e a grade completa da semana organizada por abas.",
+                features: [
+                    "Troca automática por horário e dia",
+                    "Foto e redes sociais do locutor",
+                    "Abas de Segunda a Domingo",
+                    "Suporte a Auto-DJ nos horários vagos",
+                    "Painel administrativo simples",
+                    "Leve e sem impacto no carregamento"
+                ],
+                previewHTML: `
+                    <div class="flex items-center justify-between bg-dark-800 p-3 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-900/60 border border-neon-500 flex items-center justify-center text-neon-500 font-bold">DJ</div>
+                            <div>
+                                <span class="text-[10px] bg-neon-500 text-dark-950 font-bold px-1.5 py-0.5 rounded">NO AR • 10h às 13h</span>
+                                <p class="text-sm text-white font-bold mt-0.5">Manhã Total com Carlos Eduardo</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                name: "Top 10 Mais Pedidas com Áudio Preview",
+                category: "Pedidos Musicais",
+                price: 64.90,
+                badge: null,
+                icon: "trophy",
+                shortDesc: "Ranking interativo das 10 músicas mais tocadas da sua rádio com prévia de 30 segundos e botão de voto.",
+                fullDesc: "Crie engajamento semanal com a parada de sucessos da sua emissora. Os ouvintes podem ouvir uma prévia de 30 segundos de cada faixa (via integração automática) e votar na sua favorita com bloqueio de votos repetidos por IP.",
+                features: [
+                    "Prévia de áudio de 30s integrada",
+                    "Sistema de votação com trava anti-fraude",
+                    "Capas dos álbuns automáticas",
+                    "Selo de subida/descida no ranking",
+                    "Ideal para páginas de Parada de Sucessos",
+                    "100% personalizável"
+                ],
+                previewHTML: `
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between bg-dark-800 p-2 rounded">
+                            <div class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded bg-neon-500 text-dark-950 font-bold flex items-center justify-center">1º</span>
+                                <span class="text-white font-semibold">Bruno Mars - Die With A Smile</span>
+                            </div>
+                            <span class="text-neon-500 font-bold">▲ 1.240 votos</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                name: "Mural de Recados & Ouvintes Online",
+                category: "Integrações WhatsApp/Redes",
+                price: 49.90,
+                badge: null,
+                icon: "users",
+                shortDesc: "Contador real de ouvintes conectados + mural interativo com moderação rápida e integração social.",
+                fullDesc: "Mostre a força da sua audiência! Exibe quantos ouvintes estão conectados em tempo real no streaming e oferece um mural moderno onde os fãs deixam mensagens de carinho e compartilham a rádio nas redes sociais.",
+                features: [
+                    "Contador em tempo real (Shoutcast/Icecast)",
+                    "Moderação de mensagens antes de publicar",
+                    "Avatares automáticos para ouvintes",
+                    "Botão de compartilhamento WhatsApp",
+                    "Modo escuro e claro inclusos",
+                    "Instalação em 2 minutos"
+                ],
+                previewHTML: `
+                    <div class="flex items-center justify-between bg-dark-800 p-3 rounded-lg text-xs">
+                        <span class="text-gray-300">Ouvintes Conectados Agora:</span>
+                        <span class="text-neon-500 font-extrabold text-sm flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-neon-500 animate-ping"></span> 412 Online
+                        </span>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                name: "Pacote Completo Web Rádio Pro (5 em 1)",
+                category: "Combos",
+                price: 199.90,
+                badge: "Economize R$ 124",
+                icon: "package-check",
+                shortDesc: "Todos os nossos 5 plugins principais em um único pacote com painel unificado e instalação VIP gratuita.",
+                fullDesc: "A solução definitiva para sua Web Rádio! Inclui o Player HTML5 Fixo Pro, Sistema de Pedidos + WhatsApp, Grade de Programação 'No Ar', Top 10 Mais Pedidas e Mural de Recados + Ouvintes Online com desconto especial.",
+                features: [
+                    "Todos os 5 plugins completos inclusos",
+                    "Instalação VIP feita pela nossa equipe",
+                    "Licença vitalícia sem mensalidades",
+                    "Suporte prioritário via WhatsApp",
+                    "Atualizações gratuitas vitalícias",
+                    "Economia superior a 38%"
+                ],
+                previewHTML: `
+                    <div class="text-center py-2">
+                        <p class="text-xs text-neon-500 font-bold uppercase">Pacote Completo All-in-One</p>
+                        <p class="text-sm text-white font-semibold mt-1">Player + Pedidos + Grade No Ar + Top 10 + Mural</p>
+                    </div>
+                `
+            }
+        ];
+
+        // 2. Estado da Aplicação
+        let cart = [];
+        let activeCategory = "Todos";
+        let searchQuery = "";
+        let selectedPayment = "PIX";
+
+        const categories = [
+            "Todos",
+            "Players HTML5",
+            "Pedidos Musicais",
+            "Programação/No Ar",
+            "Integrações WhatsApp/Redes",
+            "Combos"
+        ];
+
+        // 3. Inicialização
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+            startListenerSimulation();
+        });
+
+        // Formatação em Real (BRL)
+        function formatBRL(value) {
+            return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // Renderiza os botões de categoria
+        function renderCategories() {
+            const container = document.getElementById("category-filters");
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="filterByCategory('${cat}')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-neon-500 text-dark-950 shadow-neon' 
+                            : 'bg-dark-900 text-gray-300 hover:bg-dark-700 hover:text-white border border-dark-600'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function filterByCategory(category) {
+            activeCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(query) {
+            searchQuery = query.toLowerCase().trim();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = "Todos";
+            searchQuery = "";
+            document.getElementById("search-input").value = "";
+            renderCategories();
+            renderProducts();
+        }
+
+        function focusSearch() {
+            const input = document.getElementById("search-input");
+            input.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => input.focus(), 400);
+        }
+
+        // Renderiza os cards de produtos
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            const emptyState = document.getElementById("empty-state");
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === "Todos" || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || 
+                                      p.shortDesc.toLowerCase().includes(searchQuery) ||
+                                      p.category.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-dark-800 rounded-2xl border border-dark-600 hover:border-neon-500/60 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-neon group relative overflow-hidden">
+                    
+                    <!-- Top Row: Icon & Badge -->
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-dark-900 border border-dark-600 group-hover:border-neon-500/50 flex items-center justify-center text-neon-500 transition-colors">
+                                <i data-lucide="${product.icon}" class="w-6 h-6"></i>
+                            </div>
+                            ${product.badge ? `
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-wide ${
+                                    product.category === 'Combos' 
+                                    ? 'bg-neon-500 text-dark-950' 
+                                    : 'bg-neon-500/15 text-neon-500 border border-neon-500/30'
+                                }">
+                                    ${product.badge}
+                                </span>
+                            ` : `<span class="text-xs text-gray-500 font-medium">${product.category}</span>`}
+                        </div>
+
+                        <!-- Title & Short Description -->
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-neon-500 transition-colors mb-2">
+                            ${product.name}
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            ${product.shortDesc}
+                        </p>
+
+                        <!-- Key Highlights -->
+                        <ul class="space-y-2 mb-6 border-t border-dark-700/70 pt-4">
+                            ${product.features.slice(0, 3).map(feat => `
+                                <li class="flex items-center gap-2 text-xs text-gray-300">
+                                    <i data-lucide="check" class="w-4 h-4 text-neon-500 shrink-0"></i>
+                                    <span>${feat}</span>
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </div>
+
+                    <!-- Footer: Price & Actions -->
+                    <div class="pt-4 border-t border-dark-700">
+                        <div class="flex items-baseline justify-between mb-4">
+                            <div>
+                                <span class="text-[11px] text-gray-400 block">Pagamento único</span>
+                                <span class="font-display font-black text-2xl text-white">${formatBRL(product.price)}</span>
+                            </div>
+                            <span class="text-xs text-neon-500 font-medium">Entrega Imediata</span>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-2">
+                            <button 
+                                onclick="openProductModal(${product.id})" 
+                                class="col-span-2 py-3 px-3 rounded-xl bg-dark-900 hover:bg-dark-700 text-gray-200 border border-dark-600 text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                            >
+                                <i data-lucide="eye" class="w-4 h-4 text-neon-500"></i>
+                                Detalhes
+                            </button>
+                            <button 
+                                onclick="addToCart(${product.id})" 
+                                class="col-span-3 py-3 px-3 rounded-xl bg-neon-500 hover:bg-neon-400 text-dark-950 font-extrabold text-xs shadow-neon transition-all flex items-center justify-center gap-1.5 active:scale-95"
+                            >
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        // 4. Modal de Detalhes do Produto
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById("modal-category").textContent = product.category;
+            const badgeEl = document.getElementById("modal-badge");
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.classList.add("hidden");
+            }
+
+            document.getElementById("modal-title").textContent = product.name;
+            document.getElementById("modal-description").textContent = product.fullDesc;
+            document.getElementById("modal-preview-box").innerHTML = product.previewHTML;
+            document.getElementById("modal-price").textContent = formatBRL(product.price);
+
+            document.getElementById("modal-features").innerHTML = product.features.map(f => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-neon-500 shrink-0 mt-0.5"></i>
+                    <span>${f}</span>
+                </li>
+            `).join("");
+
+            const addBtn = document.getElementById("modal-add-btn");
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById("product-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById("product-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function openDemoModal() {
+            openProductModal(1); // Abre o modal do Player HTML5 Pro como demo rápida
+        }
+
+        // 5. Lógica do Carrinho de Compras Lateral
+        function toggleCart() {
+            const drawer = document.getElementById("cart-drawer");
+            const overlay = document.getElementById("cart-overlay");
+            const isClosed = drawer.classList.contains("translate-x-full");
+
+            if (isClosed) {
+                drawer.classList.remove("translate-x-full");
+                overlay.classList.remove("hidden");
+            } else {
+                drawer.classList.add("translate-x-full");
+                overlay.classList.add("hidden");
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" adicionado ao carrinho!`);
+        }
+
+        function updateQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById("cart-items-container");
+            const footer = document.getElementById("cart-footer");
+            const badge = document.getElementById("cart-badge");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.remove("scale-0");
+                badge.classList.add("scale-100");
+            } else {
+                badge.classList.add("scale-0");
+                badge.classList.remove("scale-100");
+            }
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 border border-dark-700 flex items-center justify-center text-gray-500 mb-4">
+                            <i data-lucide="shopping-cart" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-base mb-1">Seu carrinho está vazio</h4>
+                        <p class="text-gray-400 text-xs max-w-xs mb-6">Explore nossos plugins e turbine o site da sua Web Rádio hoje mesmo.</p>
+                        <button onclick="toggleCart()" class="px-5 py-2.5 rounded-xl bg-neon-500 text-dark-950 font-bold text-xs hover:bg-neon-400 transition-colors">
+                            Ver Catálogo
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove("hidden");
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-dark-800 p-4 rounded-xl border border-dark-700 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                        <span class="text-xs text-neon-500 font-semibold">${formatBRL(item.price)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-dark-900 rounded-lg border border-dark-600">
+                            <button onclick="updateQty(${item.id}, -1)" class="px-2.5 py-1 text-gray-400 hover:text-white font-bold">-</button>
+                            <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="px-2.5 py-1 text-gray-400 hover:text-white font-bold">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" aria-label="Remover" class="p-1.5 text-gray-500 hover:text-red-400 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = selectedPayment === "PIX" ? subtotal * 0.10 : 0;
+            const total = subtotal - discount;
+
+            document.getElementById("cart-subtotal").textContent = formatBRL(subtotal);
+            document.getElementById("cart-pix-discount").textContent = selectedPayment === "PIX" ? `- ${formatBRL(discount)}` : "R$ 0,00";
+            document.getElementById("cart-total").textContent = formatBRL(total);
+
+            lucide.createIcons();
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            const pixBtn = document.getElementById("pay-pix-btn");
+            const cardBtn = document.getElementById("pay-card-btn");
+
+            if (method === "PIX") {
+                pixBtn.className = "py-2 px-3 rounded-xl border border-neon-500 bg-neon-500/15 text-neon-500 text-xs font-bold flex items-center justify-center gap-1.5";
+                cardBtn.className = "py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-gray-400 text-xs font-bold flex items-center justify-center gap-1.5";
+            } else {
+                cardBtn.className = "py-2 px-3 rounded-xl border border-neon-500 bg-neon-500/15 text-neon-500 text-xs font-bold flex items-center justify-center gap-1.5";
+                pixBtn.className = "py-2 px-3 rounded-xl border border-dark-600 bg-dark-900 text-gray-400 text-xs font-bold flex items-center justify-center gap-1.5";
+            }
+            updateCartUI();
+        }
+
+        function finalizeOrder() {
+            if (cart.length === 0) return;
+
+            const radioName = document.getElementById("checkout-radio-name").value.trim() || "Minha Web Rádio";
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const total = selectedPayment === "PIX" ? subtotal * 0.90 : subtotal;
+
+            let message = `Olá! Gostaria de adquirir os seguintes plugins na *RadioPlugin Pro*:\n\n`;
+            message += `📻 *Rádio:* ${radioName}\n`;
+            message += `💳 *Pagamento:* ${selectedPayment}\n\n`;
+            message += `*Itens do Pedido:*\n`;
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} (${formatBRL(item.price * item.qty)})\n`;
+            });
+            message += `\n💰 *Total Final:* ${formatBRL(total)}`;
+
+            const whatsappUrl = `https://wa.me/5511999998888?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, "_blank");
+            showToast("Redirecionando para atendimento no WhatsApp...");
+        }
+
+        // 6. Interações Extras (Hero Player, FAQ, Menu Mobile, Toasts)
+        let heroPlaying = true;
+        function toggleHeroAudio(btn) {
+            heroPlaying = !heroPlaying;
+            const disc = document.getElementById("hero-disc");
+            const bars = document.querySelectorAll(".eq-bar");
+
+            if (heroPlaying) {
+                btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i>`;
+                disc.style.animationPlayState = "running";
+                bars.forEach(b => b.style.animationPlayState = "running");
+                showToast("Transmissão demo retomada");
+            } else {
+                btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current"></i>`;
+                disc.style.animationPlayState = "paused";
+                bars.forEach(b => b.style.animationPlayState = "paused");
+                showToast("Transmissão demo pausada");
+            }
+            lucide.createIcons();
+        }
+
+        function startListenerSimulation() {
+            const el = document.getElementById("live-listeners");
+            setInterval(() => {
+                const current = parseInt(el.textContent, 10);
+                const change = Math.floor(Math.random() * 5) - 2; // -2 a +2
+                el.textContent = Math.max(210, current + change);
+            }, 4000);
+        }
+
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector("i");
+            content.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        function showToast(text) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "bg-dark-800 border border-neon-500/60 text-white px-4 py-3 rounded-xl shadow-neon flex items-center gap-2.5 text-xs font-semibold pointer-events-auto transition-all duration-300";
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-neon-500"></span>
+                <span>${text}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(20px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
