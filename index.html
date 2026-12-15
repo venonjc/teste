@@ -213,8 +213,8 @@
                 <!-- Right Interactive Audio Visualizer / Live Player Widget Preview -->
                 <div class="lg:col-span-5">
                     <div class="relative bg-dark-800/90 backdrop-blur-xl border border-dark-600 rounded-2xl p-6 shadow-2xl">
-                        <!-- Real HTML5 Audio Element -->
-                        <audio id="radio-stream-audio" crossorigin="anonymous" preload="none"></audio>
+                        <!-- Real HTML5 Audio Element (sem crossOrigin para evitar bloqueio CORS em Shoutcast/Icecast) -->
+                        <audio id="radio-stream-audio" preload="none"></audio>
 
                         <!-- Top Live Badge -->
                         <div class="flex items-center justify-between mb-6">
@@ -242,6 +242,7 @@
                                 <p id="radio-station-title" class="text-xs uppercase tracking-wider text-neon-500 font-semibold mb-1 truncate">Carregando Rádio...</p>
                                 <h3 id="track-title" class="text-white font-bold text-lg truncate" title="Sincronizando faixa...">Sincronizando faixa...</h3>
                                 <p id="track-artist" class="text-gray-400 text-sm truncate">Transmissão Digital Ao Vivo</p>
+                                <p id="next-track-info" class="hidden text-[11px] text-gray-500 mt-1 truncate"></p>
                             </div>
                         </div>
 
@@ -294,6 +295,24 @@
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-neon-500"></i>
                                 Sync
                             </button>
+                        </div>
+
+                        <!-- Aviso / Fallback discreto caso o navegador bloqueie stream HTTP em ambiente HTTPS -->
+                        <div id="stream-fallback-box" class="hidden mt-4 pt-3 border-t border-dark-700/80 text-xs">
+                            <p id="stream-fallback-msg" class="text-amber-400 mb-2 leading-relaxed">
+                                O preview roda em HTTPS e navegadores bloqueiam áudio HTTP (Mixed Content). Baixe o HTML para abrir localmente ou teste um link SSL (HTTPS) abaixo:
+                            </p>
+                            <div class="flex items-center gap-2">
+                                <input 
+                                    type="text" 
+                                    id="custom-stream-input" 
+                                    placeholder="https://servidor-ssl.com:8000/stream" 
+                                    class="flex-1 px-3 py-1.5 rounded-lg bg-dark-900 border border-dark-600 focus:border-neon-500 focus:outline-none text-white text-xs"
+                                >
+                                <button type="button" onclick="applyCustomStream()" class="px-3 py-1.5 rounded-lg bg-neon-500 hover:bg-neon-400 text-dark-950 font-bold text-xs shrink-0 transition-colors">
+                                    Testar
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -826,7 +845,10 @@
         });
 // ... existing code ... -->
         // 6. Player Real Integrado à API Transmissão Digital + Apple Music Cover Fallback
-        const RADIO_API_URL = "http://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
+        const RADIO_API_HTTP = "http://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
+        const RADIO_API_HTTPS = "https://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
+        let streamCandidates = [];
+        let currentCandidateIndex = 0;
         let currentStreamUrl = "";
         let lastFetchedTrack = "";
         let isAudioPlaying = false;
@@ -844,6 +866,7 @@
                 setEqualizerState(true);
                 document.getElementById("stream-connection-text").textContent = "Transmissão Ao Vivo";
                 document.getElementById("stream-status-pill").textContent = "No Ar";
+                document.getElementById("stream-fallback-box").classList.add("hidden");
             });
 
             audio.addEventListener("pause", () => {
@@ -860,11 +883,26 @@
             });
 
             audio.addEventListener("error", () => {
+                // Tenta automaticamente o próximo candidato de URL (ex: HTTPS antes de HTTP)
+                if (currentCandidateIndex + 1 < streamCandidates.length) {
+                    currentCandidateIndex++;
+                    currentStreamUrl = streamCandidates[currentCandidateIndex];
+                    tryPlayStreamUrl(currentStreamUrl);
+                    return;
+                }
+
                 isAudioPlaying = false;
                 updatePlayButtonUI(false);
                 setEqualizerState(false);
-                document.getElementById("stream-connection-text").textContent = "Falha no fluxo de áudio";
-                document.getElementById("stream-status-pill").textContent = "Reconectando";
+                document.getElementById("stream-connection-text").textContent = "Bloqueio HTTPS/Mixed Content no áudio";
+                document.getElementById("stream-status-pill").textContent = "Atenção";
+
+                const fallbackBox = document.getElementById("stream-fallback-box");
+                const customInput = document.getElementById("custom-stream-input");
+                if (fallbackBox) fallbackBox.classList.remove("hidden");
+                if (customInput && !customInput.value && currentStreamUrl) {
+                    customInput.value = currentStreamUrl;
+                }
             });
 
             // Busca inicial e atualização automática a cada 12 segundos
@@ -872,86 +910,168 @@
             setInterval(() => fetchRadioMetadata(false), 12000);
         }
 
-        async function fetchJsonWithCorsFallback(url) {
-            // 1ª tentativa: Fetch direto (adicionando timestamp para evitar cache)
-            const cacheBuster = `${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+        async function fetchJsonWithCorsFallback() {
+            const bust = `_t=${Date.now()}`;
+            const httpsTarget = `${RADIO_API_HTTPS}?${bust}`;
+            const httpTarget = `${RADIO_API_HTTP}?${bust}`;
+
+            // 1ª tentativa: Direto via HTTPS
             try {
-                const directRes = await fetch(cacheBuster, { cache: "no-store" });
-                if (directRes.ok) {
-                    return await directRes.json();
+                const resHttps = await fetch(httpsTarget, { cache: "no-store" });
+                if (resHttps.ok) {
+                    const text = await resHttps.text();
+                    return JSON.parse(text);
                 }
             } catch (err) {
-                // Ignora erro de Mixed Content / CORS e segue para proxies
+                // Falhou SSL ou CORS, tenta proxy
             }
 
-            // 2ª tentativa: Proxy AllOrigins (resolve HTTPS -> HTTP e CORS)
+            // 2ª tentativa: Proxy AllOrigins (/raw) codificando a URL original HTTP
             try {
-                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(cacheBuster)}`;
-                const proxyRes = await fetch(proxyUrl);
-                if (proxyRes.ok) {
-                    const wrapper = await proxyRes.json();
+                const allOriginsRaw = `https://api.allorigins.win/raw?url=${encodeURIComponent(httpTarget)}`;
+                const resAllOrigins = await fetch(allOriginsRaw, { cache: "no-store" });
+                if (resAllOrigins.ok) {
+                    const text = await resAllOrigins.text();
+                    return JSON.parse(text);
+                }
+            } catch (err) {
+                // Tenta próximo proxy
+            }
+
+            // 3ª tentativa: Proxy AllOrigins (/get wrapper JSON)
+            try {
+                const allOriginsGet = `https://api.allorigins.win/get?url=${encodeURIComponent(httpTarget)}`;
+                const resGet = await fetch(allOriginsGet, { cache: "no-store" });
+                if (resGet.ok) {
+                    const wrapper = await resGet.json();
                     if (wrapper && wrapper.contents) {
                         return JSON.parse(wrapper.contents);
                     }
                 }
             } catch (err) {
-                // Tenta próximo fallback
+                // Tenta próximo proxy
             }
 
-            // 3ª tentativa: CorsProxy.io
-            const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(cacheBuster)}`;
-            const fallbackRes = await fetch(corsProxyUrl);
+            // 4ª tentativa: CorsProxy.io
+            const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(httpTarget)}`;
+            const fallbackRes = await fetch(corsProxyUrl, { cache: "no-store" });
             if (!fallbackRes.ok) throw new Error("Não foi possível ler a API da rádio");
-            return await fallbackRes.json();
+            const fallbackText = await fallbackRes.text();
+            return JSON.parse(fallbackText);
+        }
+
+        function buildStreamCandidates(data) {
+            const candidates = [];
+            const shoutcastUrl = (data.shoutcast || "").trim();
+            const ip = (data.ip || "").trim();
+            const porta = String(data.porta || "").trim();
+
+            // 1. Prioriza URLs derivadas do campo oficial data.shoutcast
+            if (shoutcastUrl) {
+                if (shoutcastUrl.startsWith("http://")) {
+                    const httpsShoutcast = shoutcastUrl.replace("http://", "https://");
+                    candidates.push(httpsShoutcast);
+                    if (!httpsShoutcast.endsWith("/;") && !httpsShoutcast.endsWith("/stream")) {
+                        candidates.push(`${httpsShoutcast.replace(/\/$/, "")}/;`);
+                        candidates.push(`${httpsShoutcast.replace(/\/$/, "")}/stream`);
+                    }
+                    candidates.push(shoutcastUrl);
+                    if (!shoutcastUrl.endsWith("/;") && !shoutcastUrl.endsWith("/stream")) {
+                        candidates.push(`${shoutcastUrl.replace(/\/$/, "")}/;`);
+                        candidates.push(`${shoutcastUrl.replace(/\/$/, "")}/stream`);
+                    }
+                } else {
+                    candidates.push(shoutcastUrl);
+                }
+            }
+
+            // 2. Monta URLs a partir de data.ip e data.porta (padrão Shoutcast/Icecast Transmissão Digital)
+            if (ip && porta) {
+                // Tentativas SSL (HTTPS)
+                candidates.push(`https://${ip}:${porta}/;`);
+                candidates.push(`https://${ip}:${porta}/stream`);
+                candidates.push(`https://${ip}/${porta}/stream`);
+                candidates.push(`https://${ip}/${porta}/;`);
+
+                // Tentativas diretas HTTP (funcionam nativamente fora do sandbox HTTPS)
+                candidates.push(`http://${ip}:${porta}/;`);
+                candidates.push(`http://${ip}:${porta}/stream`);
+            }
+
+            // Remove duplicados mantendo a ordem de prioridade
+            return [...new Set(candidates)];
         }
 
         async function fetchRadioMetadata(manual = false) {
             if (manual) showToast("Sincronizando dados da rádio...");
 
             try {
-                const data = await fetchJsonWithCorsFallback(RADIO_API_URL);
+                const data = await fetchJsonWithCorsFallback();
                 if (!data) return;
 
-                // Extrai nome da emissora
-                const stationName = data.titulo || data.nome_radio || data.radio || "Web Rádio Ao Vivo";
-                document.getElementById("radio-station-title").textContent = stationName;
+                // Mapeamento exato dos campos da API Transmissão Digital:
+                // data.status, data.titulo, data.ouvintes_conectados, data.musica_atual,
+                // data.proxima_musica, data.capa_musica, data.shoutcast, data.ip, data.porta
+                const statusRadio = String(data.status || "").trim();
+                const titulo = String(data.titulo || "Web Rádio Ao Vivo").trim();
+                const ouvintesConectados = data.ouvintes_conectados;
+                const musicaAtual = String(data.musica_atual || "Programação Musical").trim();
+                const proximaMusica = String(data.proxima_musica || "").trim();
+                const capaMusica = String(data.capa_musica || "").trim();
 
-                // Extrai ouvintes conectados
-                const listeners = data.ouvintes_conectados ?? data.ouvintes ?? data.listeners ?? data.espectadores;
-                if (listeners !== undefined && listeners !== null && listeners !== "") {
-                    document.getElementById("live-listeners").textContent = listeners;
-                }
-
-                // Monta ou extrai a URL de áudio (Shoutcast / Icecast / Transmissão Digital)
-                let resolvedStream = data.url_streaming || data.streaming || data.stream_url || data.url || "";
-                if (!resolvedStream && data.ip && data.porta) {
-                    const mount = data.mount || data.ponto_montagem || "/stream";
-                    const cleanMount = mount.startsWith("/") ? mount : `/${mount}`;
-                    resolvedStream = `http://${data.ip}:${data.porta}${cleanMount}`;
-                }
-                // Se não vier no JSON, utiliza o endpoint padrão de stream do servidor
-                if (!resolvedStream) {
-                    resolvedStream = "http://transmissaodigital.com:8000/stream";
-                }
-
-                if (resolvedStream && resolvedStream !== currentStreamUrl) {
-                    currentStreamUrl = resolvedStream;
-                    const audio = document.getElementById("radio-stream-audio");
-                    if (!isAudioPlaying) {
-                        audio.src = currentStreamUrl;
+                // Atualiza badge de status (data.status)
+                const badgeEl = document.getElementById("live-status-badge");
+                if (badgeEl && statusRadio) {
+                    const isOnline = !statusRadio.toLowerCase().includes("off") && !statusRadio.toLowerCase().includes("deslig");
+                    if (isOnline) {
+                        badgeEl.className = "px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-400 text-xs font-bold flex items-center gap-1.5";
+                        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> ${statusRadio.toUpperCase()}`;
+                    } else {
+                        badgeEl.className = "px-2.5 py-1 rounded-md bg-gray-500/20 border border-gray-500/40 text-gray-400 text-xs font-bold flex items-center gap-1.5";
+                        badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-gray-400"></span> ${statusRadio.toUpperCase()}`;
                     }
                 }
 
-                // Extrai música atual e separa Artista - Música
-                const rawSong = (data.musica_atual || data.song || data.musica || data.now_playing || "Programação Musical").trim();
-                updateTrackDisplay(rawSong);
+                // Atualiza nome da rádio (data.titulo)
+                document.getElementById("radio-station-title").textContent = titulo;
 
-                // Verifica se mudou a faixa para atualizar a capa
-                if (rawSong !== lastFetchedTrack || manual) {
-                    lastFetchedTrack = rawSong;
-                    const apiCover = data.capa_musica || data.capa || data.cover || data.imagem || "";
-                    await resolveAlbumArtwork(rawSong, apiCover);
+                // Atualiza ouvintes conectados (data.ouvintes_conectados)
+                if (ouvintesConectados !== undefined && ouvintesConectados !== null && ouvintesConectados !== "") {
+                    document.getElementById("live-listeners").textContent = ouvintesConectados;
                 }
+
+                // Atualiza lista de URLs candidatas de áudio (data.shoutcast, data.ip, data.porta)
+                const newCandidates = buildStreamCandidates(data);
+                if (newCandidates.length > 0 && JSON.stringify(newCandidates) !== JSON.stringify(streamCandidates)) {
+                    streamCandidates = newCandidates;
+                    if (!isAudioPlaying) {
+                        currentCandidateIndex = 0;
+                        currentStreamUrl = streamCandidates[0];
+                    }
+                }
+
+                // Atualiza música atual (data.musica_atual)
+                updateTrackDisplay(musicaAtual);
+
+                // Atualiza próxima música discretamente (data.proxima_musica)
+                const nextEl = document.getElementById("next-track-info");
+                if (nextEl) {
+                    if (proximaMusica && proximaMusica.toLowerCase() !== "null" && proximaMusica.toLowerCase() !== "indisponivel") {
+                        nextEl.textContent = `A seguir: ${proximaMusica}`;
+                        nextEl.title = `A seguir: ${proximaMusica}`;
+                        nextEl.classList.remove("hidden");
+                    } else {
+                        nextEl.classList.add("hidden");
+                    }
+                }
+
+                // Atualiza capa da música (data.capa_musica -> fallback Apple Music API)
+                if (musicaAtual !== lastFetchedTrack || manual) {
+                    lastFetchedTrack = musicaAtual;
+                    await resolveAlbumArtwork(musicaAtual, capaMusica);
+                }
+
+                if (manual) showToast("Dados da rádio atualizados!");
             } catch (error) {
                 console.warn("Aviso ao consultar API da Rádio:", error);
                 if (manual) showToast("Não foi possível atualizar agora. Tentando novamente em instantes.");
@@ -980,8 +1100,19 @@
             if (!url || typeof url !== "string") return false;
             const clean = url.trim().toLowerCase();
             if (!clean.startsWith("http")) return false;
-            // Ignora imagens genéricas/padrão comuns de painéis de streaming
-            const invalidPatterns = ["sem_capa", "semcapa", "nocover", "no-cover", "default", "padrao", "null", "undefined"];
+            const invalidPatterns = [
+                "sem_capa",
+                "semcapa",
+                "nocover",
+                "no-cover",
+                "default",
+                "padrao",
+                "null",
+                "undefined",
+                "sem-imagem",
+                "sem_imagem",
+                "img-capa-artista"
+            ];
             return !invalidPatterns.some(pattern => clean.includes(pattern));
         }
 
@@ -989,21 +1120,22 @@
             const imgEl = document.getElementById("track-cover-img");
             const fallbackEl = document.getElementById("track-cover-fallback");
 
-            // 1º: Tenta usar a capa vinda diretamente da API da Rádio
+            // 1º: Tenta usar data.capa_musica vinda diretamente da API da Rádio
             if (isValidApiCover(apiCoverUrl)) {
                 imgEl.onload = () => {
                     imgEl.classList.remove("hidden");
                     fallbackEl.classList.add("hidden");
                 };
                 imgEl.onerror = async () => {
-                    // Se a imagem da API quebrar, busca no Apple Music
                     await fetchAppleMusicCover(songQuery);
                 };
-                imgEl.src = apiCoverUrl;
+                imgEl.src = window.location.protocol === "https:" && apiCoverUrl.startsWith("http://")
+                    ? apiCoverUrl.replace("http://", "https://")
+                    : apiCoverUrl;
                 return;
             }
 
-            // 2º: Quando não houver capa na API da rádio, busca na API do Apple Music (iTunes)
+            // 2º: Quando data.capa_musica estiver vazio/inválido, busca na API do Apple Music / iTunes
             await fetchAppleMusicCover(songQuery);
         }
 
@@ -1011,7 +1143,6 @@
             const imgEl = document.getElementById("track-cover-img");
             const fallbackEl = document.getElementById("track-cover-fallback");
 
-            // Limpa termos extras como "(Ao Vivo)", "[Explicit]", etc. para melhorar a busca no Apple Music
             const cleanQuery = songQuery
                 .replace(/\(.*?\)|\[.*?\]/g, "")
                 .replace(/feat\.|ft\./gi, "")
@@ -1029,7 +1160,6 @@
 
                 const json = await response.json();
                 if (json.results && json.results.length > 0 && json.results[0].artworkUrl100) {
-                    // Converte 100x100 para alta resolução 600x600
                     const highResCover = json.results[0].artworkUrl100.replace("100x100bb", "600x600bb");
                     imgEl.onload = () => {
                         imgEl.classList.remove("hidden");
@@ -1053,129 +1183,59 @@
             fallbackEl.classList.remove("hidden");
         }
 
+        function tryPlayStreamUrl(streamUrl) {
+            const audio = document.getElementById("radio-stream-audio");
+            const separator = streamUrl.includes("?") ? "&" : "?";
+            const finalUrl = streamUrl.endsWith("/;") ? streamUrl : `${streamUrl}${separator}nocache=${Date.now()}`;
+
+            audio.src = finalUrl;
+            document.getElementById("stream-connection-text").textContent = "Conectando ao streaming...";
+            document.getElementById("stream-status-pill").textContent = "Carregando";
+
+            audio.play().catch(err => {
+                console.warn("Erro ao reproduzir stream:", err);
+                if (currentCandidateIndex + 1 < streamCandidates.length) {
+                    currentCandidateIndex++;
+                    currentStreamUrl = streamCandidates[currentCandidateIndex];
+                    tryPlayStreamUrl(currentStreamUrl);
+                } else {
+                    document.getElementById("stream-connection-text").textContent = "Bloqueio HTTPS/Mixed Content no áudio";
+                    document.getElementById("stream-status-pill").textContent = "Bloqueado";
+                    document.getElementById("stream-fallback-box").classList.remove("hidden");
+                }
+            });
+        }
+
         function toggleHeroAudio() {
             const audio = document.getElementById("radio-stream-audio");
 
-            if (!currentStreamUrl) {
-                currentStreamUrl = "http://transmissaodigital.com:8000/stream";
+            if (streamCandidates.length === 0) {
+                fetchRadioMetadata(false);
+                showToast("Carregando endereço do streaming, clique novamente em instantes.");
+                return;
             }
 
             if (audio.paused) {
-                // Reconecta ao fluxo ao vivo mais recente evitando atraso de buffer
-                audio.src = `${currentStreamUrl}${currentStreamUrl.includes('?') ? '&' : '?'}nocache=${Date.now()}`;
-                document.getElementById("stream-connection-text").textContent = "Conectando ao streaming...";
-                document.getElementById("stream-status-pill").textContent = "Carregando";
-
-                audio.play().catch(err => {
-                    console.warn("Erro ao iniciar reprodução:", err);
-                    document.getElementById("stream-connection-text").textContent = "Clique novamente para liberar áudio";
-                    document.getElementById("stream-status-pill").textContent = "Bloqueado";
-                    showToast("Interaja com o player para iniciar o áudio.");
-                });
+                currentCandidateIndex = 0;
+                currentStreamUrl = streamCandidates[0];
+                tryPlayStreamUrl(currentStreamUrl);
             } else {
                 audio.pause();
             }
         }
 
+        function applyCustomStream() {
+            const input = document.getElementById("custom-stream-input");
+            const customUrl = input ? input.value.trim() : "";
+            if (!customUrl) {
+                showToast("Digite uma URL de streaming válida.");
+                return;
+            }
+            streamCandidates = [customUrl];
+            currentCandidateIndex = 0;
+            currentStreamUrl = customUrl;
+            tryPlayStreamUrl(customUrl);
+        }
+
         function updatePlayButtonUI(playing) {
-            const btn = document.getElementById("hero-play-btn");
-            if (playing) {
-                btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i>`;
-            } else {
-                btn.innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>`;
-            }
-            lucide.createIcons();
-        }
-
-        function setEqualizerState(running) {
-            const disc = document.getElementById("hero-disc");
-            const bars = document.querySelectorAll(".eq-bar");
-
-            if (disc) {
-                if (running) {
-                    disc.classList.add("animate-spin");
-                    disc.style.animationDuration = "6s";
-                    disc.style.animationPlayState = "running";
-                } else {
-                    disc.style.animationPlayState = "paused";
-                }
-            }
-
-            bars.forEach(b => {
-                b.style.animationPlayState = running ? "running" : "paused";
-            });
-        }
-
-        function changeVolume(val) {
-            const audio = document.getElementById("radio-stream-audio");
-            audio.volume = parseFloat(val);
-            audio.muted = audio.volume === 0;
-            updateVolumeIcon();
-        }
-
-        function toggleMute() {
-            const audio = document.getElementById("radio-stream-audio");
-            const slider = document.getElementById("volume-slider");
-            audio.muted = !audio.muted;
-            if (!audio.muted && audio.volume === 0) {
-                audio.volume = 0.85;
-                slider.value = 0.85;
-            }
-            updateVolumeIcon();
-        }
-
-        function updateVolumeIcon() {
-            const audio = document.getElementById("radio-stream-audio");
-            const icon = document.getElementById("volume-icon");
-            if (!icon) return;
-
-            if (audio.muted || audio.volume === 0) {
-                icon.setAttribute("data-lucide", "volume-x");
-            } else if (audio.volume < 0.5) {
-                icon.setAttribute("data-lucide", "volume-1");
-            } else {
-                icon.setAttribute("data-lucide", "volume-2");
-            }
-            lucide.createIcons();
-        }
-
-        function startListenerSimulation() {
-            const el = document.getElementById("live-listeners");
-            setInterval(() => {
-                const current = parseInt(el.textContent, 10);
-                const change = Math.floor(Math.random() * 5) - 2; // -2 a +2
-                el.textContent = Math.max(210, current + change);
-            }, 4000);
-        }
-
-        function toggleFaq(button) {
-            const content = button.nextElementSibling;
-            const icon = button.querySelector("i");
-            content.classList.toggle("hidden");
-            icon.classList.toggle("rotate-180");
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById("mobile-menu");
-            menu.classList.toggle("hidden");
-        }
-
-        function showToast(text) {
-            const container = document.getElementById("toast-container");
-            const toast = document.createElement("div");
-            toast.className = "bg-dark-800 border border-neon-500/60 text-white px-4 py-3 rounded-xl shadow-neon flex items-center gap-2.5 text-xs font-semibold pointer-events-auto transition-all duration-300";
-            toast.innerHTML = `
-                <span class="w-2 h-2 rounded-full bg-neon-500"></span>
-                <span>${text}</span>
-            `;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = "0";
-                toast.style.transform = "translateX(20px)";
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-    </script>
-</body>
-</html>
+// ... existing code ... -->
