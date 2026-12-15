@@ -776,77 +776,10 @@
                 badge: null,
                 icon: "users",
                 shortDesc: "Contador real de ouvintes conectados + mural interativo com moderação rápida e integração social.",
-                fullDesc: "Mostre a força da sua audiência! Exibe quantos ouvintes estão conectados em tempo real no streaming e oferece um mural moderno onde os fãs deixam mensagens de carinho e compartilham a rádio nas redes sociais.",
-                features: [
-                    "Contador em tempo real (Shoutcast/Icecast)",
-                    "Moderação de mensagens antes de publicar",
-                    "Avatares automáticos para ouvintes",
-                    "Botão de compartilhamento WhatsApp",
-                    "Modo escuro e claro inclusos",
-                    "Instalação em 2 minutos"
-                ],
-                previewHTML: `
-                    <div class="flex items-center justify-between bg-dark-800 p-3 rounded-lg text-xs">
-                        <span class="text-gray-300">Ouvintes Conectados Agora:</span>
-                        <span class="text-neon-500 font-extrabold text-sm flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-neon-500 animate-ping"></span> 412 Online
-                        </span>
-                    </div>
-                `
-            },
-            {
-                id: 6,
-                name: "Pacote Completo Web Rádio Pro (5 em 1)",
-                category: "Combos",
-                price: 199.90,
-                badge: "Economize R$ 124",
-                icon: "package-check",
-                shortDesc: "Todos os nossos 5 plugins principais em um único pacote com painel unificado e instalação VIP gratuita.",
-                fullDesc: "A solução definitiva para sua Web Rádio! Inclui o Player HTML5 Fixo Pro, Sistema de Pedidos + WhatsApp, Grade de Programação 'No Ar', Top 10 Mais Pedidas e Mural de Recados + Ouvintes Online com desconto especial.",
-                features: [
-                    "Todos os 5 plugins completos inclusos",
-                    "Instalação VIP feita pela nossa equipe",
-                    "Licença vitalícia sem mensalidades",
-                    "Suporte prioritário via WhatsApp",
-                    "Atualizações gratuitas vitalícias",
-                    "Economia superior a 38%"
-                ],
-                previewHTML: `
-                    <div class="text-center py-2">
-                        <p class="text-xs text-neon-500 font-bold uppercase">Pacote Completo All-in-One</p>
-                        <p class="text-sm text-white font-semibold mt-1">Player + Pedidos + Grade No Ar + Top 10 + Mural</p>
-                    </div>
-                `
-            }
-        ];
-
-        // 2. Estado da Aplicação
-        let cart = [];
-        let activeCategory = "Todos";
-        let searchQuery = "";
-        let selectedPayment = "PIX";
-
-        const categories = [
-            "Todos",
-            "Players HTML5",
-            "Pedidos Musicais",
-            "Programação/No Ar",
-            "Integrações WhatsApp/Redes",
-            "Combos"
-        ];
-
-        // 3. Inicialização
-        document.addEventListener("DOMContentLoaded", () => {
-            renderCategories();
-            renderProducts();
-            updateCartUI();
-            lucide.createIcons();
-            initRealRadioPlayer();
-        });
-// ... existing code ... -->
-        // 6. Player Real Integrado à API Transmissão Digital + Apple Music Cover Fallback
-        const RADIO_API_HTTP = "http://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
-        const RADIO_API_HTTPS = "https://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
+        // 6. Player Real Integrado à API Transmissão Digital (/api/ híbrido JSON + Pipe) + Apple Music Cover Fallback
+        const RADIO_API_HTTP = "http://transmissaodigital.com/api/VG1wak1rNUJQVDA9KzU=";
+        const RADIO_API_HTTPS = "https://transmissaodigital.com/api/VG1wak1rNUJQVDA9KzU=";
+        const RADIO_API_JSON_FALLBACK = "http://transmissaodigital.com/api-json/VG1wak1rNUJQVDA9KzU=";
         let streamCandidates = [];
         let currentCandidateIndex = 0;
         let currentStreamUrl = "";
@@ -910,54 +843,125 @@
             setInterval(() => fetchRadioMetadata(false), 12000);
         }
 
-        async function fetchJsonWithCorsFallback() {
-            const bust = `_t=${Date.now()}`;
-            const httpsTarget = `${RADIO_API_HTTPS}?${bust}`;
-            const httpTarget = `${RADIO_API_HTTP}?${bust}`;
+        /**
+         * Parser híbrido para respostas da Transmissão Digital (/api/ ou /api-json/):
+         * Suporta JSON nativo ou texto delimitado por '|' na ordem oficial:
+         * 0: status | 1: porta | 2: porta_dj | 3: ip | 4: ouvintes_conectados |
+         * 5: titulo | 6: plano_ouvintes | 7: plano_ftp | 8: plano_bitrate |
+         * 9: musica_atual | 10: proxima_musica | 11: genero | 12: shoutcast |
+         * 13: rtmp | 14: rtsp | 15: capa_musica
+         */
+        function parseTransmissaoDigitalResponse(rawText) {
+            if (!rawText || typeof rawText !== "string") {
+                throw new Error("Resposta vazia da API");
+            }
 
-            // 1ª tentativa: Direto via HTTPS
+            const trimmed = rawText.trim();
+
+            // 1. Tenta interpretar como JSON diretamente
+            if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+                const parsed = JSON.parse(trimmed);
+                return Array.isArray(parsed) ? parsed[0] : parsed;
+            }
+
+            // 2. Interpreta formato texto delimitado por '|' (pipe) da rota /api/
+            if (trimmed.includes("|")) {
+                const parts = trimmed.split("|").map(item => item.trim());
+                return {
+                    status: parts[0] || "",
+                    porta: parts[1] || "",
+                    porta_dj: parts[2] || "",
+                    ip: parts[3] || "",
+                    ouvintes_conectados: parts[4] || "0",
+                    titulo: parts[5] || "Web Rádio Ao Vivo",
+                    plano_ouvintes: parts[6] || "",
+                    plano_ftp: parts[7] || "",
+                    plano_bitrate: parts[8] || "",
+                    musica_atual: parts[9] || "Programação Musical",
+                    proxima_musica: parts[10] || "",
+                    genero: parts[11] || "",
+                    shoutcast: parts[12] || "",
+                    rtmp: parts[13] || "",
+                    rtsp: parts[14] || "",
+                    capa_musica: parts[15] || ""
+                };
+            }
+
+            // 3. Caso venha formato chave=valor ou chave:valor por linha
+            if (trimmed.includes("\n")) {
+                const obj = {};
+                trimmed.split("\n").forEach(line => {
+                    const sepIdx = line.indexOf(":") !== -1 ? line.indexOf(":") : line.indexOf("=");
+                    if (sepIdx > 0) {
+                        const key = line.slice(0, sepIdx).trim().toLowerCase();
+                        const val = line.slice(sepIdx + 1).trim();
+                        obj[key] = val;
+                    }
+                });
+                if (Object.keys(obj).length > 0) return obj;
+            }
+
+            throw new Error("Formato de resposta não reconhecido");
+        }
+
+        async function fetchRadioPayloadWithFallback() {
+            const bust = `_t=${Date.now()}`;
+            const targets = [
+                `${RADIO_API_HTTPS}?${bust}`,
+                `${RADIO_API_HTTP}?${bust}`,
+                `${RADIO_API_JSON_FALLBACK}?${bust}`
+            ];
+
+            // 1ª tentativa: Direto na URL HTTPS
             try {
-                const resHttps = await fetch(httpsTarget, { cache: "no-store" });
+                const resHttps = await fetch(targets[0], { cache: "no-store" });
                 if (resHttps.ok) {
                     const text = await resHttps.text();
-                    return JSON.parse(text);
+                    return parseTransmissaoDigitalResponse(text);
                 }
             } catch (err) {
-                // Falhou SSL ou CORS, tenta proxy
+                // Bloqueio SSL ou CORS; segue para proxies CORS
             }
 
-            // 2ª tentativa: Proxy AllOrigins (/raw) codificando a URL original HTTP
-            try {
-                const allOriginsRaw = `https://api.allorigins.win/raw?url=${encodeURIComponent(httpTarget)}`;
-                const resAllOrigins = await fetch(allOriginsRaw, { cache: "no-store" });
-                if (resAllOrigins.ok) {
-                    const text = await resAllOrigins.text();
-                    return JSON.parse(text);
-                }
-            } catch (err) {
-                // Tenta próximo proxy
-            }
-
-            // 3ª tentativa: Proxy AllOrigins (/get wrapper JSON)
-            try {
-                const allOriginsGet = `https://api.allorigins.win/get?url=${encodeURIComponent(httpTarget)}`;
-                const resGet = await fetch(allOriginsGet, { cache: "no-store" });
-                if (resGet.ok) {
-                    const wrapper = await resGet.json();
-                    if (wrapper && wrapper.contents) {
-                        return JSON.parse(wrapper.contents);
+            // 2ª e 3ª tentativas: Proxies CORS lendo a rota principal /api/ e fallback /api-json/
+            for (const target of [targets[1], targets[2]]) {
+                try {
+                    const allOriginsRaw = `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
+                    const resRaw = await fetch(allOriginsRaw, { cache: "no-store" });
+                    if (resRaw.ok) {
+                        const text = await resRaw.text();
+                        return parseTransmissaoDigitalResponse(text);
                     }
+                } catch (err) {
+                    // Tenta próximo proxy
                 }
-            } catch (err) {
-                // Tenta próximo proxy
+
+                try {
+                    const allOriginsGet = `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`;
+                    const resGet = await fetch(allOriginsGet, { cache: "no-store" });
+                    if (resGet.ok) {
+                        const wrapper = await resGet.json();
+                        if (wrapper && wrapper.contents) {
+                            return parseTransmissaoDigitalResponse(wrapper.contents);
+                        }
+                    }
+                } catch (err) {
+                    // Tenta próximo proxy
+                }
+
+                try {
+                    const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(target)}`;
+                    const resCors = await fetch(corsProxyUrl, { cache: "no-store" });
+                    if (resCors.ok) {
+                        const text = await resCors.text();
+                        return parseTransmissaoDigitalResponse(text);
+                    }
+                } catch (err) {
+                    // Tenta próximo alvo
+                }
             }
 
-            // 4ª tentativa: CorsProxy.io
-            const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(httpTarget)}`;
-            const fallbackRes = await fetch(corsProxyUrl, { cache: "no-store" });
-            if (!fallbackRes.ok) throw new Error("Não foi possível ler a API da rádio");
-            const fallbackText = await fallbackRes.text();
-            return JSON.parse(fallbackText);
+            throw new Error("Não foi possível conectar à API da rádio");
         }
 
         function buildStreamCandidates(data) {
@@ -1006,12 +1010,9 @@
             if (manual) showToast("Sincronizando dados da rádio...");
 
             try {
-                const data = await fetchJsonWithCorsFallback();
+                const data = await fetchRadioPayloadWithFallback();
                 if (!data) return;
 
-                // Mapeamento exato dos campos da API Transmissão Digital:
-                // data.status, data.titulo, data.ouvintes_conectados, data.musica_atual,
-                // data.proxima_musica, data.capa_musica, data.shoutcast, data.ip, data.porta
                 const statusRadio = String(data.status || "").trim();
                 const titulo = String(data.titulo || "Web Rádio Ao Vivo").trim();
                 const ouvintesConectados = data.ouvintes_conectados;
